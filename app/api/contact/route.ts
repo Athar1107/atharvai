@@ -1,8 +1,12 @@
 import { NextResponse } from 'next/server';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
 import nodemailer from 'nodemailer';
 
 const LOGO_CID = 'portfolio-logo';
-const LOGO_PATH = 'public/logo.png';
+const LOGO_PATH = path.join(process.cwd(), 'public', 'logo.png');
+
+export const runtime = 'nodejs';
 
 function env(name: string): string | undefined {
   const raw = process.env[name];
@@ -34,12 +38,14 @@ type EmailTemplate = {
   html: string;
 };
 
-function logoAttachment() {
-  return {
+function logoAttachments() {
+  if (!existsSync(LOGO_PATH)) return [];
+
+  return [{
     filename: 'logo.png',
     path: LOGO_PATH,
     cid: LOGO_CID
-  };
+  }];
 }
 
 function isNonEmptyString(v: unknown): v is string {
@@ -298,7 +304,7 @@ export async function POST(request: Request) {
       subject,
       text: ownerEmail.text,
       html: ownerEmail.html,
-      attachments: [logoAttachment()]
+      attachments: logoAttachments()
     });
 
     const skipReceipt =
@@ -315,7 +321,7 @@ export async function POST(request: Request) {
           subject: 'Thanks - I received your message',
           text: receiptEmail.text,
           html: receiptEmail.html,
-          attachments: [logoAttachment()]
+          attachments: logoAttachments()
         });
       } catch (receiptErr) {
         console.error('[api/contact] receipt to sender failed', receiptErr);
