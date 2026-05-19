@@ -1,10 +1,5 @@
 import { NextResponse } from 'next/server';
-import { existsSync } from 'node:fs';
-import path from 'node:path';
 import nodemailer from 'nodemailer';
-
-const LOGO_CID = 'portfolio-logo';
-const LOGO_PATH = path.join(process.cwd(), 'public', 'logo.png');
 
 export const runtime = 'nodejs';
 
@@ -37,16 +32,6 @@ type EmailTemplate = {
   text: string;
   html: string;
 };
-
-function logoAttachments() {
-  if (!existsSync(LOGO_PATH)) return [];
-
-  return [{
-    filename: 'logo.png',
-    path: LOGO_PATH,
-    cid: LOGO_CID
-  }];
-}
 
 function isNonEmptyString(v: unknown): v is string {
   return typeof v === 'string' && v.trim().length > 0;
@@ -134,7 +119,7 @@ function contactOwnerTemplate(name: string, email: string, message: string): Ema
       <div style="margin:0;padding:0;background:#061426;font-family:Arial,Helvetica,sans-serif;color:#ffffff;">
         <div style="max-width:750px;margin:0 auto;padding:34px 30px 36px;background:#061426;background:linear-gradient(135deg,#061426 0%,#0b1f3a 55%,#102f5c 100%);">
           <div style="padding-bottom:28px;border-bottom:1px solid #24476f;">
-            <img src="cid:${LOGO_CID}" width="156" alt="Atharv portfolio" style="display:block;width:156px;max-width:156px;height:auto;border:0;outline:none;text-decoration:none;" />
+            <div style="font-size:24px;line-height:1.2;font-weight:800;letter-spacing:.08em;color:#ffffff;">ATHARV</div>
           </div>
 
           <div style="padding:34px 0 0;">
@@ -201,7 +186,7 @@ function senderReceiptTemplate(name: string, replyAddress: string): EmailTemplat
       <div style="margin:0;padding:0;background:#061426;font-family:Arial,Helvetica,sans-serif;color:#ffffff;">
         <div style="max-width:750px;margin:0 auto;padding:34px 30px 36px;background:#061426;background:linear-gradient(135deg,#061426 0%,#0b1f3a 55%,#102f5c 100%);">
           <div style="padding-bottom:28px;border-bottom:1px solid #24476f;">
-            <img src="cid:${LOGO_CID}" width="156" alt="Atharv portfolio" style="display:block;width:156px;max-width:156px;height:auto;border:0;outline:none;text-decoration:none;" />
+            <div style="font-size:24px;line-height:1.2;font-weight:800;letter-spacing:.08em;color:#ffffff;">ATHARV</div>
           </div>
 
           <div style="padding:34px 0 0;">
@@ -303,8 +288,7 @@ export async function POST(request: Request) {
       replyTo: email,
       subject,
       text: ownerEmail.text,
-      html: ownerEmail.html,
-      attachments: logoAttachments()
+      html: ownerEmail.html
     });
 
     const skipReceipt =
@@ -320,8 +304,7 @@ export async function POST(request: Request) {
           to: email,
           subject: 'Thanks - I received your message',
           text: receiptEmail.text,
-          html: receiptEmail.html,
-          attachments: logoAttachments()
+          html: receiptEmail.html
         });
       } catch (receiptErr) {
         console.error('[api/contact] receipt to sender failed', receiptErr);
