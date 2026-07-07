@@ -1,32 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
+
+@theme {
+  --color-blue-50: #fff5f2;
+  --color-blue-100: #ffebe6;
+  --color-blue-200: #ffd4c7;
+  --color-blue-300: #ffbfa8;
+  --color-blue-400: #ff9c7a;
+  --color-blue-500: #e95d2c;
+  --color-blue-600: #d14d20;
+  --color-blue-700: #b03e19;
+  --color-blue-800: #8f3012;
+  --color-blue-900: #6e210b;
+  --color-blue-950: #1a2730;
+
+  --color-cyan-50: #f0f6fa;
+  --color-cyan-100: #dcebf5;
+  --color-cyan-200: #c8e0f0;
+  --color-cyan-300: #b0cee2;
+  --color-cyan-400: #7ba4c2;
+  --color-cyan-500: #45586c;
+  --color-cyan-600: #3b4b5c;
+  --color-cyan-700: #313e4c;
+  --color-cyan-800: #27313c;
+  --color-cyan-900: #1d242c;
+  --color-cyan-950: #1a2730;
+
+  --color-indigo-50: #fff6f4;
+  --color-indigo-100: #ffede9;
+  --color-indigo-200: #ffd6cc;
+  --color-indigo-300: #ffbfae;
+  --color-indigo-400: #ff9d82;
+  --color-indigo-500: #a63e1b;
+  --color-indigo-600: #8f3214;
+  --color-indigo-700: #78260d;
+  --color-indigo-800: #611b06;
+  --color-indigo-900: #4a1000;
+  --color-indigo-950: #1a2730;
+}
 
 /* ============================================================
    DESIGN TOKENS
    ============================================================ */
 :root {
   /* Background */
-  --bg-base: #020817;
-  --bg-surface: rgba(255, 255, 255, 0.03);
-  --bg-surface-hover: rgba(255, 255, 255, 0.06);
+  --bg-base: #1a2730;
+  --bg-surface: rgba(69, 88, 108, 0.15);
+  --bg-surface-hover: rgba(69, 88, 108, 0.25);
 
   /* Accent */
-  --accent-blue: #3b82f6;
-  --accent-cyan: #06b6d4;
-  --accent-glow: rgba(59, 130, 246, 0.35);
-  --accent-glow-sm: rgba(59, 130, 246, 0.15);
+  --accent-blue: #e95d2c;
+  --accent-cyan: #b0cee2;
+  --accent-glow: rgba(233, 93, 44, 0.2);
+  --accent-glow-sm: rgba(233, 93, 44, 0.08);
 
   /* Border */
-  --border-glass: rgba(99, 179, 237, 0.12);
-  --border-glow: rgba(59, 130, 246, 0.4);
+  --border-glass: rgba(176, 206, 226, 0.15);
+  --border-glow: rgba(233, 93, 44, 0.25);
 
   /* Text */
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #475569;
+  --text-primary: #ffffff;
+  --text-secondary: #b0cee2;
+  --text-muted: #45586c;
 
   /* Fonts */
-  --font-heading: var(--font-syne), 'Syne', sans-serif;
-  --font-body: var(--font-inter), 'Inter', sans-serif;
+  --font-space-grotesk: 'Space Grotesk', sans-serif;
+  --font-heading: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
+  --font-body: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
 }
 
 /* ============================================================
@@ -82,21 +122,42 @@ body {
 
 .neon-border {
   border: 1px solid var(--border-glow);
-  box-shadow: 0 0 15px var(--accent-glow-sm), inset 0 0 15px rgba(59, 130, 246, 0.05);
+  box-shadow: 0 0 15px var(--accent-glow-sm), inset 0 0 15px rgba(233, 93, 44, 0.05);
 }
 
 /* ============================================================
    GRADIENT TEXT
    ============================================================ */
 .gradient-text {
-  background: linear-gradient(135deg, #60a5fa 0%, #06b6d4 50%, #818cf8 100%);
+  background: linear-gradient(135deg, #ffffff 0%, #b0cee2 50%, #e95d2c 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .text-glow {
-  text-shadow: 0 0 20px rgba(59, 130, 246, 0.6), 0 0 40px rgba(59, 130, 246, 0.3);
+  text-shadow: 0 0 10px rgba(233, 93, 44, 0.35), 0 0 20px rgba(233, 93, 44, 0.15);
+}
+
+/* Premium Readable Glitch Effect */
+@keyframes glitch {
+  0%, 94%, 96%, 100% {
+    text-shadow: 0 0 10px rgba(233, 93, 44, 0.35);
+    transform: translate(0, 0);
+  }
+  95% {
+    text-shadow: -1px -1px 0 var(--accent-cyan), 1px 1px 0 var(--accent-blue);
+    transform: translate(-1px, 0.5px);
+  }
+  97% {
+    text-shadow: 1px 1px 0 var(--accent-cyan), -1px -1px 0 var(--accent-blue);
+    transform: translate(1px, -0.5px);
+  }
+}
+
+.glitch-text {
+  display: inline-block;
+  animation: glitch 6s infinite;
 }
 
 /* ============================================================
@@ -117,8 +178,8 @@ body {
    SELECTION
    ============================================================ */
 ::selection {
-  background: rgba(59, 130, 246, 0.3);
-  color: #f8fafc;
+  background: rgba(233, 93, 44, 0.3);
+  color: #ffffff;
 }
 
 /* ============================================================
@@ -126,8 +187,8 @@ body {
    ============================================================ */
 .grid-bg {
   background-image:
-    linear-gradient(rgba(59, 130, 246, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(59, 130, 246, 0.04) 1px, transparent 1px);
+    linear-gradient(rgba(233, 93, 44, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(233, 93, 44, 0.03) 1px, transparent 1px);
   background-size: 50px 50px;
   background-attachment: fixed;
   background-position: center center;

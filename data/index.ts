@@ -25,7 +25,7 @@ export const techStack: TechItem[] = [
 
 export const stats: Stat[] = [
   { label: 'Projects Built', value: 8, suffix: '+' },
-  { label: 'Blog Posts', value: 1, suffix: '+' },
+  { label: 'Blog Posts', value: 2, suffix: '+' },
   { label: 'Achievements', value: 5, suffix: '+' },
 ];
 
@@ -46,8 +46,8 @@ export const socialLinks: SocialLink[] = [
 ];
 
 export const exploringItems: ExploringItem[] = [
-  { label: 'Deep Learning & CNNs', icon: '🧠', color: 'from-blue-500/20 to-cyan-500/20' },
-  { label: 'Agentic AI', icon: '🤖', color: 'from-purple-500/20 to-pink-500/20' },
-  { label: 'MLOps', icon: '⚙️', color: 'from-emerald-500/20 to-teal-500/20' },
-  { label: 'AI Automation', icon: '⚡', color: 'from-orange-500/20 to-amber-500/20' },
+  { label: 'Deep Learning & CNNs', icon: 'brain', color: 'from-blue-500/20 to-cyan-500/20' },
+  { label: 'Agentic AI', icon: 'cpu', color: 'from-purple-500/20 to-pink-500/20' },
+  { label: 'MLOps', icon: 'gear', color: 'from-emerald-500/20 to-teal-500/20' },
+  { label: 'AI Automation', icon: 'zap', color: 'from-orange-500/20 to-amber-500/20' },
 ];

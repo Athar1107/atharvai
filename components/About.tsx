@@ -4,12 +4,19 @@ import { motion } from 'framer-motion';
 import { SectionHeader, GlassCard } from '@/components/ui';
 import { AnimatedCounter } from '@/components/ui/AnimatedCounter';
 import { stats, exploringItems } from '@/data';
-import { Rocket, PenTool, Trophy } from 'lucide-react';
+import { Rocket, PenTool, Trophy, Brain, Cpu, GitBranch, Zap, Compass } from 'lucide-react';
 
 const statIconMap: Record<string, React.ReactNode> = {
   'Projects Built': <Rocket size={32} className="text-blue-400" />,
   'Blog Posts': <PenTool size={32} className="text-cyan-400" />,
   'Achievements': <Trophy size={32} className="text-amber-400" />,
+};
+
+const exploringIconMap: Record<string, React.ReactNode> = {
+  brain: <Brain size={24} className="text-cyan-400" />,
+  cpu: <Cpu size={24} className="text-blue-500" />,
+  gear: <GitBranch size={24} className="text-cyan-400" />,
+  zap: <Zap size={24} className="text-blue-500" />,
 };
 
 export default function About() {
@@ -39,7 +46,7 @@ export default function About() {
         </div>
 
         {/* About text + Currently Exploring */}
-        <div className="grid lg:grid-cols-2 gap-8 mb-20">
+        <div className="grid lg:grid-cols-2 gap-8 mb-20 items-center">
           {/* Bio */}
           <GlassCard className="p-8">
             <h3 className="font-heading font-bold text-xl text-white mb-4">Who I Am</h3>
@@ -68,9 +75,10 @@ export default function About() {
           </GlassCard>
 
           {/* Currently Exploring */}
-          <GlassCard className="p-8 h-fit self-center">
-            <h3 className="font-heading font-bold text-xl text-white mb-6">
-              🔭 Currently Exploring
+          <GlassCard className="p-8">
+            <h3 className="font-heading font-bold text-xl text-white mb-6 flex items-center gap-2">
+              <Compass size={22} className="text-cyan-400" />
+              Currently Exploring
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {exploringItems.map((item, i) => (
@@ -84,7 +92,7 @@ export default function About() {
                   className={`flex items-center gap-3 p-4 rounded-xl bg-gradient-to-r ${item.color}
                     border border-white/8 cursor-default`}
                 >
-                  <span className="text-2xl">{item.icon}</span>
+                  <div className="flex-shrink-0">{exploringIconMap[item.icon]}</div>
                   <span className="text-sm font-semibold text-white">{item.label}</span>
                 </motion.div>
               ))}

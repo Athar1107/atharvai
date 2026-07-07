@@ -29,7 +29,7 @@ export default function SplashScreen() {
         <motion.div
           key="splash"
           initial={{ opacity: 1, backgroundColor: '#000000' }}
-          animate={{ backgroundColor: '#020817' }}
+          animate={{ backgroundColor: '#1a2730' }}
           exit={{ opacity: 0 }}
           transition={{ duration: 2, ease: 'easeInOut' }}
           className="fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden"

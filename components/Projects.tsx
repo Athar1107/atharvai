@@ -58,11 +58,11 @@ export default function Projects() {
               </div>
 
               {/* Content */}
-              <div className="p-6">
-                <h3 className="font-heading font-bold text-xl text-white mb-2 group-hover:text-blue-300 transition-colors">
+              <div className="p-6 flex flex-col flex-1">
+                <h3 className="font-heading font-bold text-xl text-white mb-2 group-hover:text-[#b0cee2] transition-colors">
                   {project.title}
                 </h3>
-                <p className="text-slate-400 text-sm leading-relaxed mb-4">{project.description}</p>
+                <p className="text-slate-400 text-sm leading-relaxed mb-4 line-clamp-3">{project.description}</p>
 
                 {/* Tags */}
                 <div className="flex flex-wrap gap-2 mb-5">
@@ -78,7 +78,7 @@ export default function Projects() {
                 </div>
 
                 {/* Buttons */}
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-3 mt-auto">
                   <motion.a
                     href={project.liveUrl}
                     whileHover={{ scale: 1.04 }}
@@ -87,7 +87,7 @@ export default function Projects() {
                       bg-blue-600 hover:bg-blue-500 text-white transition-colors
                       shadow-[0_0_15px_rgba(59,130,246,0.3)]"
                   >
-                    View Project →
+                    View Project
                   </motion.a>
                   {project.githubUrl && (
                     <motion.a

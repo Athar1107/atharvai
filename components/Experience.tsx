@@ -88,7 +88,7 @@ export default function Experience() {
 
                   {/* Center dot */}
                   <div className="hidden lg:flex absolute left-1/2 -translate-x-1/2 z-10
-                    w-5 h-5 rounded-full border-2 border-blue-500 bg-[#020817]
+                    w-5 h-5 rounded-full border-2 border-blue-500 bg-blue-950
                     shadow-[0_0_15px_rgba(59,130,246,0.6)]" />
 
                   {/* Spacer */}

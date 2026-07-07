@@ -1,7 +1,6 @@
 'use client';
 
 import type { ReactElement } from 'react';
-
 import { motion } from 'framer-motion';
 import { socialLinks, navLinks } from '@/data';
 
@@ -22,17 +21,16 @@ const iconMap: Record<string, ReactElement> = {
         d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
     </svg>
   ),
-  instagram: (
-    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
-    </svg>
-  ),
   medium: (
     <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
       <path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.11-.53 5.62-1.18 5.62-.66 0-1.18-2.51-1.18-5.62 0-3.11.53-5.62 1.18-5.62.66 0 1.18 2.51 1.18 5.62"/>
     </svg>
   ),
 };
+
+// Split nav links into two balanced columns
+const navCol1 = navLinks.slice(0, Math.ceil(navLinks.length / 2));
+const navCol2 = navLinks.slice(Math.ceil(navLinks.length / 2));
 
 export default function Footer() {
   const scrollTo = (href: string) => {
@@ -41,71 +39,104 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative overflow-hidden border-t border-blue-500/10">
-      {/* Animated glow border */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-blue-500/60 to-transparent animate-pulse-glow" />
+    <footer className="relative overflow-hidden border-t border-white/8">
+      {/* Animated glow top border */}
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#e95d2c]/40 to-transparent" />
 
       {/* Background */}
-      <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-96 h-48 bg-blue-600/8 rounded-full blur-[80px] pointer-events-none" />
+      <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none" />
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-96 h-40 bg-[#e95d2c]/5 rounded-full blur-[80px] pointer-events-none" />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid md:grid-cols-3 gap-8 mb-10">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+
+        {/* Main grid: brand | nav-col-1 | nav-col-2 | connect */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1.5fr] gap-10 mb-10">
+
           {/* Brand */}
-          <div>
-            <button onClick={() => scrollTo('#home')} className="font-heading font-bold text-2xl text-white mb-3 block">
+          <div className="flex flex-col gap-3">
+            <button
+              onClick={() => scrollTo('#home')}
+              className="font-heading font-bold text-2xl text-white text-left w-fit"
+            >
               <span className="gradient-text">Atharv Ambekar</span>
             </button>
-            <p className="text-slate-400 text-sm leading-relaxed max-w-xs">
-              AI Engineer · Blogger. Building the future one model at a time.
+            <p className="text-slate-400 text-sm leading-relaxed max-w-[260px]">
+              AI Engineer · Blogger. Building intelligent systems and sharing the journey.
             </p>
           </div>
 
-          {/* Links */}
+          {/* Navigate — column 1 */}
           <div>
-            <h4 className="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-4">Navigate</h4>
-            <div className="grid grid-cols-2 gap-2">
-              {navLinks.map((link) => (
-                <button
-                  key={link.href}
-                  onClick={() => scrollTo(link.href)}
-                  className="text-sm text-slate-400 hover:text-blue-300 transition-colors text-left"
-                >
-                  {link.label}
-                </button>
+            <h4 className="text-[10px] font-bold text-slate-500 uppercase tracking-[0.15em] mb-5">
+              Navigate
+            </h4>
+            <ul className="flex flex-col gap-3">
+              {navCol1.map((link) => (
+                <li key={link.href}>
+                  <button
+                    onClick={() => scrollTo(link.href)}
+                    className="text-sm text-slate-400 hover:text-white transition-colors text-left"
+                  >
+                    {link.label}
+                  </button>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
 
-          {/* Socials */}
+          {/* Navigate — column 2 */}
           <div>
-            <h4 className="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-4">Connect</h4>
-            <div className="flex flex-col gap-2">
-              {socialLinks.map((social) => (
-                <motion.a
-                  key={social.platform}
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  whileHover={{ x: 4 }}
-                  className="flex items-center gap-2.5 text-sm text-slate-400 hover:text-blue-300 transition-colors group"
-                >
-                  <span className="text-slate-600 group-hover:text-blue-400 transition-colors">
-                    {iconMap[social.icon]}
-                  </span>
-                  {social.platform}
-                </motion.a>
+            <h4 className="text-[10px] font-bold text-slate-500 uppercase tracking-[0.15em] mb-5 invisible">
+              &nbsp;
+            </h4>
+            <ul className="flex flex-col gap-3">
+              {navCol2.map((link) => (
+                <li key={link.href}>
+                  <button
+                    onClick={() => scrollTo(link.href)}
+                    className="text-sm text-slate-400 hover:text-white transition-colors text-left"
+                  >
+                    {link.label}
+                  </button>
+                </li>
               ))}
-            </div>
+            </ul>
+          </div>
+
+          {/* Connect */}
+          <div>
+            <h4 className="text-[10px] font-bold text-slate-500 uppercase tracking-[0.15em] mb-5">
+              Connect
+            </h4>
+            <ul className="flex flex-col gap-3">
+              {socialLinks.map((social) => (
+                <li key={social.platform}>
+                  <motion.a
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    whileHover={{ x: 4 }}
+                    className="flex items-center gap-2.5 text-sm text-slate-400 hover:text-[#b0cee2] transition-colors group"
+                  >
+                    <span className="text-slate-600 group-hover:text-[#e95d2c] transition-colors flex-shrink-0">
+                      {iconMap[social.icon]}
+                    </span>
+                    {social.platform}
+                  </motion.a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
+
+        {/* Divider */}
+        <div className="h-px bg-gradient-to-r from-transparent via-white/8 to-transparent mb-6" />
 
         {/* Bottom bar */}
-        <div className="pt-8 border-t border-slate-800/60 flex items-center justify-center">
-          <p className="text-slate-600 text-xs">
-            © {new Date().getFullYear()} Atharv Ambekar. All rights reserved.
-          </p>
+        <div className="flex items-center justify-center gap-2 text-xs text-slate-600">
+          <p>© {new Date().getFullYear()} Atharv Ambekar. All rights reserved.</p>
         </div>
+
       </div>
     </footer>
   );

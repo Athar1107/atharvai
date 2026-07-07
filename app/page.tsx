@@ -12,7 +12,7 @@ import { ScrollReveal } from '@/components/ui';
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen bg-[#020817] overflow-x-hidden grid-bg">
+    <main className="relative min-h-screen bg-blue-950 overflow-x-hidden grid-bg">
       <SplashScreen />
       <Navbar />
       <Hero />

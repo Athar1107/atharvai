@@ -84,7 +84,7 @@ export function GlassCard({
       whileInView={animate ? { opacity: 1, y: 0 } : {}}
       viewport={{ once: true, margin: '-50px' }}
       transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
-      className={`glass ${hover ? 'glass-hover' : ''} ${className}`}
+      className={`glass flex flex-col ${hover ? 'glass-hover' : ''} ${className}`}
     >
       {children}
     </motion.div>

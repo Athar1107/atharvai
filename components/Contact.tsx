@@ -181,6 +181,7 @@ export default function Contact() {
                   Name
                 </label>
                 <input
+                  suppressHydrationWarning
                   type="text"
                   required
                   value={formData.name}
@@ -197,6 +198,7 @@ export default function Contact() {
                   Email
                 </label>
                 <input
+                  suppressHydrationWarning
                   type="email"
                   required
                   value={formData.email}
@@ -213,6 +215,7 @@ export default function Contact() {
                   Message
                 </label>
                 <textarea
+                  suppressHydrationWarning
                   required
                   rows={4}
                   value={formData.message}

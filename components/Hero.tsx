@@ -4,6 +4,8 @@ import { useRef } from 'react';
 import Image from 'next/image';
 import { motion, useScroll, useTransform, type Variants } from 'framer-motion';
 import { MagneticButton } from '@/components/ui';
+import { ArrowRight, Download } from 'lucide-react';
+import { blogPosts } from '@/data/blog';
 
 const containerVariants: Variants = {
   hidden: {},
@@ -44,7 +46,7 @@ export default function Hero() {
       >
         {/* Mobile: darken + gradient so headline stays readable over full-bleed photo */}
         <div
-          className="md:hidden absolute inset-0 z-[2] bg-gradient-to-b from-[#020817] via-[#020817]/85 to-[#020817]/40 pointer-events-none"
+          className="md:hidden absolute inset-0 z-[2] bg-gradient-to-b from-blue-950 via-blue-950/85 to-blue-950/40 pointer-events-none"
           aria-hidden
         />
         {/* Photo — CSS mask-image for true alpha fade, no milky overlay */}
@@ -85,7 +87,7 @@ export default function Hero() {
             shadow-[0_0_30px_rgba(59,130,246,0.25)] z-[3]"
         >
           <p className="text-[10px] text-slate-400 font-semibold uppercase tracking-widest mb-1">Latest</p>
-          <p className="text-sm font-bold text-white">10+ Articles</p>
+          <p className="text-sm font-bold text-white">{blogPosts.length}+ Blogs</p>
         </motion.div>
 
         <motion.div
@@ -129,7 +131,7 @@ export default function Hero() {
           >
             <div className="glass neon-border px-3 py-2 rounded-xl shadow-[0_0_20px_rgba(59,130,246,0.2)]">
               <p className="text-[9px] text-slate-400 font-semibold uppercase tracking-widest">Latest</p>
-              <p className="text-xs font-bold text-white">10+ Articles</p>
+              <p className="text-xs font-bold text-white">{blogPosts.length}+ Blogs</p>
             </div>
             <div className="glass neon-border px-3 py-2 rounded-xl shadow-[0_0_20px_rgba(59,130,246,0.2)]">
               <p className="text-[9px] text-slate-400 font-semibold uppercase tracking-widest">Exploring</p>
@@ -144,7 +146,7 @@ export default function Hero() {
           >
             <span className="block text-4xl sm:text-6xl xl:text-7xl text-white">
               Hi, I&apos;m{' '}
-              <span className="gradient-text text-glow">Atharv Ambekar</span>
+              <span className="gradient-text text-glow glitch-text">Atharv Ambekar</span>
             </span>
             <span className="block text-3xl sm:text-5xl xl:text-6xl text-slate-300 mt-2">
               I build, learn &amp; share.
@@ -166,19 +168,21 @@ export default function Hero() {
           >
             <MagneticButton
               href="#projects"
-              className="px-7 py-3.5 rounded-full font-semibold text-white text-sm
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold text-white text-sm
                 bg-blue-600 hover:bg-blue-500 transition-colors
                 shadow-[0_0_25px_rgba(59,130,246,0.5)] hover:shadow-[0_0_40px_rgba(59,130,246,0.7)]"
             >
-              → View My Work
+              View My Work
+              <ArrowRight size={16} />
             </MagneticButton>
             <MagneticButton
               href="/resume.pdf"
-              className="px-7 py-3.5 rounded-full font-semibold text-slate-300 text-sm
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold text-slate-300 text-sm
                 border border-slate-600 hover:border-blue-500/50 hover:text-white
                 bg-white/5 hover:bg-white/8 transition-all duration-300"
             >
-              ↓ Download CV
+              <Download size={16} />
+              Download CV
             </MagneticButton>
           </motion.div>
 
@@ -187,7 +191,10 @@ export default function Hero() {
             variants={itemVariants}
             className="mt-10 sm:mt-14 flex flex-wrap gap-8 max-md:justify-center"
           >
-            {[['8+', 'Projects'], ['2+', 'Blog Posts']].map(([val, label]) => (
+            {[
+              { val: '8+', label: 'Projects' },
+              { val: `${blogPosts.length}+`, label: 'Blog Posts' },
+            ].map(({ val, label }) => (
               <div key={label} className="flex flex-col">
                 <span className="font-heading font-bold text-2xl gradient-text">{val}</span>
                 <span className="text-slate-500 text-xs mt-0.5">{label}</span>
