@@ -86,10 +86,7 @@ export default function Footer() {
 
           {/* Navigate — column 2 */}
           <div>
-            <h4 className="text-[10px] font-bold text-slate-500 uppercase tracking-[0.15em] mb-5 invisible">
-              &nbsp;
-            </h4>
-            <ul className="flex flex-col gap-3">
+            <ul className="flex flex-col gap-3 lg:pt-[1.875rem]">
               {navCol2.map((link) => (
                 <li key={link.href}>
                   <button

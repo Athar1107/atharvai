@@ -248,18 +248,21 @@ body {
    SECTION SPACING
    ============================================================ */
 .section-padding {
-  padding: 6rem 1.5rem;
+  padding-top: 6rem;
+  padding-bottom: 6rem;
 }
 
 @media (min-width: 768px) {
   .section-padding {
-    padding: 8rem 3rem;
+    padding-top: 8rem;
+    padding-bottom: 8rem;
   }
 }
 
 @media (min-width: 1280px) {
   .section-padding {
-    padding: 9rem 0;
+    padding-top: 9rem;
+    padding-bottom: 9rem;
   }
 }
 

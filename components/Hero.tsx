@@ -59,14 +59,14 @@ export default function Hero() {
               'linear-gradient(to bottom, transparent 0%, black 10%, black 100%)',
               'linear-gradient(to left,   transparent 0%, black 15%, black 100%)',
             ].join(', '),
-            WebkitMaskComposite: 'source-in, source-in, source-in',
+            WebkitMaskComposite: 'source-over, source-in, source-in, source-in',
             maskImage: [
               'linear-gradient(to right,  transparent 0%, black 28%, black 100%)',
               'linear-gradient(to top,    transparent 0%, black 18%, black 100%)',
               'linear-gradient(to bottom, transparent 0%, black 10%, black 100%)',
               'linear-gradient(to left,   transparent 0%, black 15%, black 100%)',
             ].join(', '),
-            maskComposite: 'intersect',
+            maskComposite: 'add, intersect, intersect, intersect',
           }}
         >
           <Image

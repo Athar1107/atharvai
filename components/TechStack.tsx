@@ -74,7 +74,7 @@ export default function TechStack() {
       {/* bg glow */}
       <div className="absolute right-1/4 top-1/2 -translate-y-1/2 w-72 h-72 bg-indigo-600/8 rounded-full blur-[100px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Tech Stack"
           title="Tools I Work With"
@@ -88,7 +88,7 @@ export default function TechStack() {
       </div>
 
       {/* Category legend */}
-      <div className="max-w-7xl mx-auto mt-12 flex flex-wrap justify-center gap-6">
+      <div className="max-w-7xl mx-auto mt-12 px-4 sm:px-6 lg:px-8 flex flex-wrap justify-center gap-6">
         {[
           { label: 'AI / ML', color: 'bg-blue-500' },
           { label: 'Web', color: 'bg-cyan-500' },
