@@ -18,7 +18,7 @@ export default function Projects() {
       {/* bg glow */}
       <div className="absolute left-0 top-1/3 w-80 h-80 bg-blue-600/8 rounded-full blur-[120px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Featured Projects"
           title="Things I've Built"
