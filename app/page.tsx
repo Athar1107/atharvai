@@ -6,7 +6,7 @@ import Projects from '@/components/Projects';
 import TechStack from '@/components/TechStack';
 import Blog from '@/components/Blog';
 import Experience from '@/components/Experience';
-import Contact from '@/components/Contact';
+import ContactClient from '@/components/ContactClient';
 import Footer from '@/components/Footer';
 import { ScrollReveal } from '@/components/ui';
 
@@ -32,7 +32,7 @@ export default function Home() {
         <Experience />
       </ScrollReveal>
       <ScrollReveal>
-        <Contact />
+        <ContactClient />
       </ScrollReveal>
       <ScrollReveal>
         <Footer />

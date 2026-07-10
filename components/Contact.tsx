@@ -175,7 +175,7 @@ export default function Contact() {
           {/* Message Form */}
           <GlassCard className="p-8">
             <h3 className="font-heading font-bold text-white text-xl mb-6">Send a Message</h3>
-            <form className="space-y-4" onSubmit={handleSubmit}>
+            <form className="space-y-4" onSubmit={handleSubmit} suppressHydrationWarning>
               <div>
                 <label className="block text-xs font-medium text-slate-400 mb-2 uppercase tracking-wider">
                   Name
@@ -248,6 +248,7 @@ export default function Contact() {
               <motion.button
                 type="submit"
                 disabled={status === 'loading'}
+                suppressHydrationWarning
                 whileHover={{ scale: status === 'loading' ? 1 : 1.02 }}
                 whileTap={{ scale: status === 'loading' ? 1 : 0.98 }}
                 className={`w-full py-3.5 rounded-xl font-semibold text-sm transition-colors
