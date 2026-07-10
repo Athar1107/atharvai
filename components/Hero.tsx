@@ -49,26 +49,21 @@ export default function Hero() {
           className="md:hidden absolute inset-0 z-[2] bg-gradient-to-b from-blue-950 via-blue-950/85 to-blue-950/40 pointer-events-none"
           aria-hidden
         />
-        {/* Photo — CSS mask-image for true alpha fade, no milky overlay */}
-        <div
-          className="relative z-[1] w-full h-full max-md:opacity-[0.45]"
-          style={{
-            WebkitMaskImage: [
-              'linear-gradient(to right,  transparent 0%, black 28%, black 100%)',
-              'linear-gradient(to top,    transparent 0%, black 18%, black 100%)',
-              'linear-gradient(to bottom, transparent 0%, black 10%, black 100%)',
-              'linear-gradient(to left,   transparent 0%, black 15%, black 100%)',
-            ].join(', '),
-            WebkitMaskComposite: 'source-over, source-in, source-in, source-in',
-            maskImage: [
-              'linear-gradient(to right,  transparent 0%, black 28%, black 100%)',
-              'linear-gradient(to top,    transparent 0%, black 18%, black 100%)',
-              'linear-gradient(to bottom, transparent 0%, black 10%, black 100%)',
-              'linear-gradient(to left,   transparent 0%, black 15%, black 100%)',
-            ].join(', '),
-            maskComposite: 'add, intersect, intersect, intersect',
-          }}
-        >
+        {/* Photo — single mask gradient fades all 4 edges cleanly */}
+        <div className="relative z-[1] w-full h-full max-md:opacity-[0.45]">
+          {/* Fade overlays — reliable cross-browser alternative to mask-composite */}
+          {/* Left fade */}
+          <div className="absolute inset-y-0 left-0 w-[32%] z-10 pointer-events-none"
+            style={{ background: 'linear-gradient(to right, #1a2730 0%, transparent 100%)' }} />
+          {/* Right fade */}
+          <div className="absolute inset-y-0 right-0 w-[20%] z-10 pointer-events-none"
+            style={{ background: 'linear-gradient(to left, #1a2730 0%, transparent 100%)' }} />
+          {/* Top fade */}
+          <div className="absolute inset-x-0 top-0 h-[18%] z-10 pointer-events-none"
+            style={{ background: 'linear-gradient(to bottom, #1a2730 0%, transparent 100%)' }} />
+          {/* Bottom fade */}
+          <div className="absolute inset-x-0 bottom-0 h-[20%] z-10 pointer-events-none"
+            style={{ background: 'linear-gradient(to top, #1a2730 0%, transparent 100%)' }} />
           <Image
             src="/profile.png"
             alt="Atharv Ambekar"
