@@ -55,19 +55,19 @@ export default function Experience() {
                 >
                   {/* Card — occupies half */}
                   <div className="w-full lg:w-[calc(50%-2rem)]">
-                    <div className={`glass glass-hover p-6 rounded-2xl border ${typeBg[exp.type]}`}>
+                    <div className={`glass neo-card p-6 rounded-2xl ${typeBg[exp.type]}`}>
                       {/* Header */}
                       <div className="flex items-start gap-4 mb-4">
                         <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-xl
-                          bg-gradient-to-br ${typeColors[exp.type]} bg-opacity-20 flex-shrink-0`}>
+                          bg-gradient-to-br ${typeColors[exp.type]} bg-opacity-20 flex-shrink-0 neo-raised`}>
                           {exp.icon}
                         </div>
                         <div className="min-w-0">
                           <h3 className="font-heading font-bold text-white text-lg leading-tight">
                             {exp.role}
                           </h3>
-                          <p className="text-blue-400 font-medium text-sm mt-0.5">{exp.org}</p>
-                          <span className="inline-block mt-1 text-xs text-slate-500 bg-slate-800/60 px-2.5 py-0.5 rounded-full border border-slate-700">
+                          <p className="text-[#e95d2c] font-medium text-sm mt-0.5">{exp.org}</p>
+                          <span className="inline-block mt-1 text-xs text-slate-400 neo-badge px-2.5 py-0.5 rounded-full bg-[#1a2730]">
                             {exp.period}
                           </span>
                         </div>
@@ -88,8 +88,8 @@ export default function Experience() {
 
                   {/* Center dot */}
                   <div className="hidden lg:flex absolute left-1/2 -translate-x-1/2 z-10
-                    w-5 h-5 rounded-full border-2 border-blue-500 bg-blue-950
-                    shadow-[0_0_15px_rgba(59,130,246,0.6)]" />
+                    w-5 h-5 rounded-full border-2 border-[#e95d2c] bg-[#1a2730]
+                    shadow-[0_0_12px_rgba(233,93,44,0.5)] neo-raised" />
 
                   {/* Spacer */}
                   <div className="hidden lg:block w-[calc(50%-2rem)]" />

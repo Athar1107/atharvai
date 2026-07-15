@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { SectionHeader, GlassCard } from '@/components/ui';
 import { AnimatedCounter } from '@/components/ui/AnimatedCounter';
 import { stats, exploringItems } from '@/data';
+import { blogPosts } from '@/data/blog';
 import { Rocket, PenTool, Trophy, Brain, Cpu, GitBranch, Zap, Compass } from 'lucide-react';
 
 const statIconMap: Record<string, React.ReactNode> = {
@@ -34,7 +35,10 @@ export default function About() {
 
         {/* Stats Grid */}
         <div className="flex flex-wrap justify-center gap-4 mb-20">
-          {stats.map((stat, i) => (
+          {stats.map((stat) => {
+            const val = stat.label === 'Blog Posts' ? blogPosts.length : stat.value;
+            return { ...stat, value: val };
+          }).map((stat, i) => (
             <GlassCard key={stat.label} delay={i * 0.08} className="p-6 text-center flex-1 min-w-[150px] lg:flex-none lg:w-64">
               <div className="flex justify-center mb-3">{statIconMap[stat.label]}</div>
               <div className="font-heading font-bold text-4xl gradient-text mb-1">
@@ -66,7 +70,7 @@ export default function About() {
               {['Python', 'Deep Learning', 'NLP', 'Computer Vision', 'Technical Leadership', 'Technical Writing'].map((tag) => (
                 <span
                   key={tag}
-                  className="px-3 py-1 rounded-full text-xs font-medium bg-blue-500/10 border border-blue-500/20 text-blue-300"
+                  className="px-3 py-1 rounded-full text-xs font-medium bg-[#e95d2c]/10 text-[#e95d2c] neo-badge"
                 >
                   {tag}
                 </span>
@@ -90,7 +94,7 @@ export default function About() {
                   transition={{ delay: i * 0.1, duration: 0.5 }}
                   whileHover={{ scale: 1.03 }}
                   className={`flex items-center gap-3 p-4 rounded-xl bg-gradient-to-r ${item.color}
-                    border border-white/8 cursor-default`}
+                    neo-raised cursor-default`}
                 >
                   <div className="flex-shrink-0">{exploringIconMap[item.icon]}</div>
                   <span className="text-sm font-semibold text-white">{item.label}</span>

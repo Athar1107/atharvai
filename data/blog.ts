@@ -10,7 +10,7 @@ export const blogPosts: BlogPost[] = [
     readTime: '8 min read',
     tags: ['Computer Vision', 'AI', 'Deep Learning'],
     url: 'https://medium.com/@atharvambekar1105/computer-vision-how-machines-are-learning-to-see-the-world-65dcd8427d27',
-    date: 'Apr 2025',
+    date: 'Apr 2026',
   },
   {
     id: '2',

@@ -68,11 +68,11 @@ export default function Blog() {
                 {/* Date badge */}
                 <div className="absolute top-3 right-3">
                   <span className="px-2.5 py-1 rounded-lg text-xs font-medium
-                    bg-black/60 backdrop-blur-sm border border-white/10 text-white tracking-wide">
+                    bg-black/60 backdrop-blur-sm neo-raised text-white tracking-wide">
                     {post.date}
                   </span>
                 </div>
-                <div className="absolute inset-0 bg-[#e95d2c]/0 group-hover:bg-[#e95d2c]/5 transition-colors duration-300" />
+                <div className="absolute inset-0 bg-[#e95d2c]/0 group-hover:bg-[#e95d2c]/6 transition-colors duration-300" />
               </div>
 
               {/* Content — flex-1 so all cards same height, footer pinned to bottom */}
@@ -81,7 +81,7 @@ export default function Blog() {
                 <div className="flex flex-wrap gap-1.5 mb-3 min-h-[28px]">
                   {post.tags.map((tag) => (
                     <span key={tag} className="px-2 py-0.5 rounded-md text-xs font-medium
-                      bg-slate-800/80 border border-slate-700/80 text-slate-400">
+                      bg-[#1a2730] neo-badge text-slate-400">
                       {tag}
                     </span>
                   ))}
@@ -131,8 +131,8 @@ export default function Blog() {
             rel="noopener noreferrer"
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.96 }}
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-sm font-semibold
-              border border-[#b0cee2]/30 text-[#b0cee2] hover:bg-[#b0cee2]/8 transition-all duration-200"
+            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-sm
+              btn-ghost transition-all duration-200"
           >
             Read All Articles
             <ExternalLink size={14} />

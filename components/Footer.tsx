@@ -35,7 +35,13 @@ const navCol2 = navLinks.slice(Math.ceil(navLinks.length / 2));
 export default function Footer() {
   const scrollTo = (href: string) => {
     const el = document.getElementById(href.replace('#', ''));
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    if (el) {
+      if ((window as any).lenis) {
+        (window as any).lenis.scrollTo(el);
+      } else {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
   };
 
   return (

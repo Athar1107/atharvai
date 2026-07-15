@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Inter, Syne } from 'next/font/google';
 import './globals.css';
+import SmoothScroll from '@/components/SmoothScroll';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
     title: 'Atharv Ambekar — AI Engineer & Blogger',
     description: 'I build, learn & share. Explore my work in AI, ML, and community tech.',
     type: 'website',
-  },
+    },
   twitter: {
     card: 'summary_large_image',
     title: 'Atharv Ambekar — AI Engineer & Blogger',
@@ -47,11 +48,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en">
       <body
         className={`${inter.variable} ${syne.variable} font-sans antialiased`}
         suppressHydrationWarning
       >
+        <SmoothScroll />
         {children}
       </body>
     </html>

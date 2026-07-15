@@ -48,7 +48,13 @@ export default function Navbar() {
     setMenuOpen(false);
     const id = href.replace('#', '');
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    if (el) {
+      if ((window as any).lenis) {
+        (window as any).lenis.scrollTo(el);
+      } else {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
   };
 
   return (
@@ -59,7 +65,7 @@ export default function Navbar() {
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled
-            ? 'bg-blue-950/80 backdrop-blur-xl border-b border-blue-500/10 shadow-[0_4px_30px_rgba(0,0,0,0.4)]'
+            ? 'bg-[#1a2730]/85 backdrop-blur-xl border-b border-[#b0cee2]/10 neo-modal'
             : 'bg-transparent'
         }`}
       >
@@ -97,7 +103,8 @@ export default function Navbar() {
                     {isActive && (
                       <motion.span
                         layoutId="nav-indicator"
-                        className="absolute inset-0 rounded-lg bg-blue-500/10 border border-blue-500/20"
+                        className="absolute inset-0 rounded-lg bg-[#e95d2c]/10 neo-raised"
+                        style={{ border: '1px solid rgba(233,93,44,0.25)' }}
                         transition={{ type: 'spring', stiffness: 400, damping: 30 }}
                       />
                     )}
@@ -113,9 +120,8 @@ export default function Navbar() {
                 onClick={() => scrollTo('#contact')}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="hidden md:flex items-center gap-2 px-5 py-2 rounded-full text-sm font-semibold
-                  bg-blue-600 hover:bg-blue-500 text-white transition-colors duration-200
-                  shadow-[0_0_20px_rgba(59,130,246,0.4)] hover:shadow-[0_0_30px_rgba(59,130,246,0.6)]"
+              className="hidden md:flex items-center gap-2 px-5 py-2 rounded-full text-sm
+                btn-primary transition-all duration-200"
               >
                 Let&apos;s Connect
               </motion.button>
@@ -152,7 +158,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.25 }}
-            className="fixed top-16 left-0 right-0 z-40 md:hidden glass border-b border-blue-500/10 shadow-xl"
+            className="fixed top-16 left-0 right-0 z-40 md:hidden glass border-b border-[#e95d2c]/10 neo-modal"
           >
             <div className="px-4 py-6 flex flex-col gap-2">
               {navLinks.map((link) => (
@@ -166,8 +172,7 @@ export default function Navbar() {
               ))}
               <button
                 onClick={() => scrollTo('#contact')}
-                className="mt-2 w-full py-3 rounded-xl bg-blue-600 text-white font-semibold text-center
-                  shadow-[0_0_20px_rgba(59,130,246,0.4)]"
+                className="mt-2 w-full py-3 rounded-xl btn-primary text-center"
               >
                 Let&apos;s Connect
               </button>

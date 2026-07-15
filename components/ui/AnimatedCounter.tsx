@@ -23,15 +23,25 @@ export function AnimatedCounter({
   useEffect(() => {
     if (inView && !started.current) {
       started.current = true;
+      // Calculate dynamic duration for small values to make counting rapid and snappy
+      const finalDuration = duration === 2000 ? Math.min(800, 300 + end * 50) : duration;
       const startTime = performance.now();
+      
       const step = (now: number) => {
         const elapsed = now - startTime;
-        const progress = Math.min(elapsed / duration, 1);
-        // easeOutExpo
-        const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+        const progress = Math.min(elapsed / finalDuration, 1);
+        // easeOutQuad is much better distributed for small stats (2, 5, 8)
+        const eased = progress * (2 - progress);
+        
         setCount(Math.floor(eased * end));
-        if (progress < 1) requestAnimationFrame(step);
+        
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          setCount(end); // Ensure we end exactly on target
+        }
       };
+      
       requestAnimationFrame(step);
     }
   }, [inView, end, duration]);

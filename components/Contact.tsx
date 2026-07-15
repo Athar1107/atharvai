@@ -148,11 +148,11 @@ export default function Contact() {
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
                   whileHover={{ x: 6, scale: 1.01 }}
-                  className="flex items-center gap-4 p-4 rounded-xl border border-slate-800
-                    bg-slate-900/40 hover:border-blue-500/40 hover:bg-blue-500/5
+                  className="flex items-center gap-4 p-4 rounded-xl
+                    bg-[#1a2730]/60 neo-raised hover:border-[#e95d2c]/30
                     transition-all duration-200 group"
                 >
-                  <div className="text-slate-400 group-hover:text-blue-400 transition-colors">
+                  <div className="text-slate-400 group-hover:text-[#e95d2c] transition-colors">
                     {iconMap[social.icon]}
                   </div>
                   <div>
@@ -162,7 +162,7 @@ export default function Contact() {
                     </p>
                   </div>
                   <svg
-                    className="w-4 h-4 ml-auto text-slate-600 group-hover:text-blue-400 transition-colors"
+                    className="w-4 h-4 ml-auto text-slate-600 group-hover:text-[#e95d2c] transition-colors"
                     fill="none" viewBox="0 0 24 24" stroke="currentColor"
                   >
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -177,7 +177,7 @@ export default function Contact() {
             <h3 className="font-heading font-bold text-white text-xl mb-6">Send a Message</h3>
             <form className="space-y-4" onSubmit={handleSubmit} suppressHydrationWarning>
               <div>
-                <label className="block text-xs font-medium text-slate-400 mb-2 uppercase tracking-wider">
+                <label className="block text-xs font-medium text-[#b0cee2] mb-2 uppercase tracking-wider">
                   Name
                 </label>
                 <input
@@ -187,14 +187,11 @@ export default function Contact() {
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="Your name"
-                  className="w-full px-4 py-3 rounded-xl bg-slate-900/60 border border-slate-700
-                    text-white placeholder:text-slate-600 text-sm
-                    focus:outline-none focus:border-blue-500/60 focus:ring-1 focus:ring-blue-500/30
-                    transition-colors duration-200"
+                  className="w-full px-4 py-3 rounded-xl neo-input text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-400 mb-2 uppercase tracking-wider">
+                <label className="block text-xs font-medium text-[#b0cee2] mb-2 uppercase tracking-wider">
                   Email
                 </label>
                 <input
@@ -204,14 +201,11 @@ export default function Contact() {
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   placeholder="your@email.com"
-                  className="w-full px-4 py-3 rounded-xl bg-slate-900/60 border border-slate-700
-                    text-white placeholder:text-slate-600 text-sm
-                    focus:outline-none focus:border-blue-500/60 focus:ring-1 focus:ring-blue-500/30
-                    transition-colors duration-200"
+                  className="w-full px-4 py-3 rounded-xl neo-input text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-400 mb-2 uppercase tracking-wider">
+                <label className="block text-xs font-medium text-[#b0cee2] mb-2 uppercase tracking-wider">
                   Message
                 </label>
                 <textarea
@@ -221,10 +215,7 @@ export default function Contact() {
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   placeholder="What's on your mind?"
-                  className="w-full px-4 py-3 rounded-xl bg-slate-900/60 border border-slate-700
-                    text-white placeholder:text-slate-600 text-sm resize-none
-                    focus:outline-none focus:border-blue-500/60 focus:ring-1 focus:ring-blue-500/30
-                    transition-colors duration-200"
+                  className="w-full px-4 py-3 rounded-xl neo-input text-sm resize-none"
                 />
               </div>
               
@@ -251,10 +242,10 @@ export default function Contact() {
                 suppressHydrationWarning
                 whileHover={{ scale: status === 'loading' ? 1 : 1.02 }}
                 whileTap={{ scale: status === 'loading' ? 1 : 0.98 }}
-                className={`w-full py-3.5 rounded-xl font-semibold text-sm transition-colors
-                  ${status === 'loading' 
-                    ? 'bg-blue-600/50 text-white/50 cursor-not-allowed' 
-                    : 'bg-blue-600 hover:bg-blue-500 text-white shadow-[0_0_20px_rgba(59,130,246,0.4)] hover:shadow-[0_0_30px_rgba(59,130,246,0.6)]'
+                className={`w-full py-3.5 rounded-xl text-sm transition-all
+                  ${status === 'loading'
+                    ? 'btn-primary opacity-50 cursor-not-allowed'
+                    : 'btn-primary'
                   }`}
               >
                 {status === 'loading' ? 'Sending...' : 'Send Message →'}

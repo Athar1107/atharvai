@@ -1,6 +1,7 @@
 'use client';
 
 export { ScrollReveal } from './ScrollReveal';
+export { FilmGrain } from './FilmGrain';
 
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 import { useRef, type ReactNode, type MouseEvent } from 'react';
@@ -84,7 +85,8 @@ export function GlassCard({
       whileInView={animate ? { opacity: 1, y: 0 } : {}}
       viewport={{ once: true, margin: '-50px' }}
       transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
-      className={`glass flex flex-col ${hover ? 'glass-hover' : ''} ${className}`}
+      whileHover={hover ? { y: -5, transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] } } : undefined}
+      className={`glass neo-card flex flex-col ${className}`}
     >
       {children}
     </motion.div>
@@ -113,7 +115,7 @@ export function SectionHeader({
       className={`mb-14 ${centered ? 'text-center' : ''}`}
     >
       {eyebrow && (
-        <span className="inline-block mb-3 text-xs font-semibold tracking-widest uppercase text-blue-400 bg-blue-500/10 border border-blue-500/20 px-4 py-1.5 rounded-full">
+        <span className="inline-block mb-3 text-xs font-semibold tracking-widest uppercase text-[#e95d2c] bg-[#e95d2c]/10 neo-badge px-4 py-1.5 rounded-full">
           {eyebrow}
         </span>
       )}
@@ -138,7 +140,7 @@ export function NeonBadge({ children, className = '' }: NeonBadgeProps) {
   return (
     <span
       className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium
-        bg-blue-500/10 border border-blue-500/25 text-blue-300 ${className}`}
+        bg-[#e95d2c]/10 text-[#e95d2c] neo-badge ${className}`}
     >
       {children}
     </span>

@@ -48,13 +48,13 @@ export default function Projects() {
                 {/* Category badge */}
                 <div className="absolute top-4 left-4">
                   <span className="px-3 py-1 rounded-full text-xs font-semibold
-                    bg-black/40 backdrop-blur-sm border border-white/10 text-white">
+                    bg-black/50 backdrop-blur-sm neo-raised text-white">
                     {project.category}
                   </span>
                 </div>
 
                 {/* Hover overlay */}
-                <div className="absolute inset-0 bg-blue-600/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute inset-0 bg-[#e95d2c]/8 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </div>
 
               {/* Content */}
@@ -70,7 +70,7 @@ export default function Projects() {
                     <span
                       key={tag}
                       className="px-2.5 py-1 rounded-md text-xs font-medium
-                        bg-slate-800 border border-slate-700 text-slate-300"
+                        bg-[#1a2730] neo-badge text-slate-300"
                     >
                       {tag}
                     </span>
@@ -83,9 +83,8 @@ export default function Projects() {
                     href={project.liveUrl}
                     whileHover={{ scale: 1.04 }}
                     whileTap={{ scale: 0.96 }}
-                    className="flex-1 py-2.5 rounded-xl text-center text-sm font-semibold
-                      bg-blue-600 hover:bg-blue-500 text-white transition-colors
-                      shadow-[0_0_15px_rgba(59,130,246,0.3)]"
+                    className="flex-1 py-2.5 rounded-xl text-center text-sm
+                      btn-primary"
                   >
                     View Project
                   </motion.a>
@@ -94,7 +93,7 @@ export default function Projects() {
                       href={project.githubUrl}
                       whileHover={{ scale: 1.08 }}
                       whileTap={{ scale: 0.92 }}
-                      className="p-2.5 rounded-xl border border-slate-700 hover:border-blue-500/50
+                      className="p-2.5 rounded-xl neo-inset
                         text-slate-400 hover:text-white transition-all duration-200"
                       aria-label="GitHub"
                     >

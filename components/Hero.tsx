@@ -4,6 +4,7 @@ import { useRef } from 'react';
 import Image from 'next/image';
 import { motion, useScroll, useTransform, type Variants } from 'framer-motion';
 import { MagneticButton } from '@/components/ui';
+import { AnimatedCounter } from '@/components/ui/AnimatedCounter';
 import { ArrowRight, Download } from 'lucide-react';
 import { blogPosts } from '@/data/blog';
 
@@ -78,8 +79,7 @@ export default function Hero() {
           animate={{ y: [0, -8, 0] }}
           transition={{ duration: 3.5, delay: 0.5, repeat: Infinity, ease: 'easeInOut' }}
           className="hidden md:block pointer-events-auto absolute top-28 right-4 sm:right-8 lg:right-16 max-w-[calc(100vw-2rem)]
-            glass neon-border px-4 py-3 rounded-2xl
-            shadow-[0_0_30px_rgba(59,130,246,0.25)] z-[3]"
+            glass neo-raised neon-border px-4 py-3 rounded-2xl z-[3]"
         >
           <p className="text-[10px] text-slate-400 font-semibold uppercase tracking-widest mb-1">Latest</p>
           <p className="text-sm font-bold text-white">{blogPosts.length}+ Blogs</p>
@@ -89,8 +89,7 @@ export default function Hero() {
           animate={{ y: [0, 8, 0] }}
           transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
           className="hidden md:block pointer-events-auto absolute bottom-28 sm:bottom-24 right-4 sm:right-8 lg:right-20 max-w-[calc(100vw-2rem)]
-            glass neon-border px-4 py-3 rounded-2xl
-            shadow-[0_0_30px_rgba(59,130,246,0.25)] z-[3]"
+            glass neo-raised neon-border px-4 py-3 rounded-2xl z-[3]"
         >
           <p className="text-[10px] text-slate-400 font-semibold uppercase tracking-widest mb-1">Currently Exploring</p>
           <p className="text-sm font-bold text-white">Computer Vision</p>
@@ -113,8 +112,8 @@ export default function Hero() {
           <motion.div variants={itemVariants} className="max-md:w-full max-md:flex max-md:justify-center">
             <span className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full
               text-[10px] sm:text-xs font-semibold tracking-wider uppercase text-center
-              bg-blue-500/10 border border-blue-500/25 text-blue-300 max-md:max-w-full max-md:flex-wrap max-md:justify-center">
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse shrink-0" />
+              bg-[#e95d2c]/10 text-[#e95d2c] neo-badge max-md:max-w-full max-md:flex-wrap max-md:justify-center">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#e95d2c] animate-pulse shrink-0" />
               AI DEVELOPER&nbsp;•&nbsp;TECHNICAL BLOGGER
             </span>
           </motion.div>
@@ -124,11 +123,11 @@ export default function Hero() {
             variants={itemVariants}
             className="md:hidden flex flex-wrap gap-2 mb-6 w-full justify-center sm:justify-start"
           >
-            <div className="glass neon-border px-3 py-2 rounded-xl shadow-[0_0_20px_rgba(59,130,246,0.2)]">
+            <div className="glass neo-raised neon-border px-3 py-2 rounded-xl">
               <p className="text-[9px] text-slate-400 font-semibold uppercase tracking-widest">Latest</p>
               <p className="text-xs font-bold text-white">{blogPosts.length}+ Blogs</p>
             </div>
-            <div className="glass neon-border px-3 py-2 rounded-xl shadow-[0_0_20px_rgba(59,130,246,0.2)]">
+            <div className="glass neo-raised neon-border px-3 py-2 rounded-xl">
               <p className="text-[9px] text-slate-400 font-semibold uppercase tracking-widest">Exploring</p>
               <p className="text-xs font-bold text-white">Computer Vision</p>
             </div>
@@ -163,18 +162,16 @@ export default function Hero() {
           >
             <MagneticButton
               href="#projects"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold text-white text-sm
-                bg-blue-600 hover:bg-blue-500 transition-colors
-                shadow-[0_0_25px_rgba(59,130,246,0.5)] hover:shadow-[0_0_40px_rgba(59,130,246,0.7)]"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm
+                btn-primary"
             >
               View My Work
               <ArrowRight size={16} />
             </MagneticButton>
             <MagneticButton
               href="/resume.pdf"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold text-slate-300 text-sm
-                border border-slate-600 hover:border-blue-500/50 hover:text-white
-                bg-white/5 hover:bg-white/8 transition-all duration-300"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm
+                btn-ghost"
             >
               <Download size={16} />
               Download CV
@@ -187,11 +184,13 @@ export default function Hero() {
             className="mt-10 sm:mt-14 flex flex-wrap gap-8 max-md:justify-center"
           >
             {[
-              { val: '8+', label: 'Projects' },
-              { val: `${blogPosts.length}+`, label: 'Blog Posts' },
-            ].map(({ val, label }) => (
+              { val: 8, label: 'Projects', suffix: '+' },
+              { val: blogPosts.length, label: 'Blog Posts', suffix: '+' },
+            ].map(({ val, label, suffix }) => (
               <div key={label} className="flex flex-col">
-                <span className="font-heading font-bold text-2xl gradient-text">{val}</span>
+                <span className="font-heading font-bold text-2xl gradient-text">
+                  <AnimatedCounter end={val} suffix={suffix} />
+                </span>
                 <span className="text-slate-500 text-xs mt-0.5">{label}</span>
               </div>
             ))}
