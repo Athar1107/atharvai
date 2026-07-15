@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Inter, Syne } from 'next/font/google';
+import Script from 'next/script';
 import './globals.css';
 import SmoothScroll from '@/components/SmoothScroll';
 
@@ -47,8 +48,37 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'Atharv Ambekar',
+    jobTitle: 'AI Engineer',
+    url: 'https://atharvai.vercel.app/',
+    sameAs: [
+      'https://github.com/Athar1107',
+      'https://www.linkedin.com/in/atharv-ambekar-187160297/',
+      'https://medium.com/@atharvambekar1105'
+    ],
+    knowsAbout: [
+      'Artificial Intelligence',
+      'Machine Learning',
+      'Deep Learning',
+      'Computer Vision',
+      'Natural Language Processing',
+      'Python',
+      'Next.js'
+    ]
+  };
+
   return (
     <html lang="en">
+      <head>
+        <Script
+          id="json-ld"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
       <body
         className={`${inter.variable} ${syne.variable} font-sans antialiased`}
         suppressHydrationWarning

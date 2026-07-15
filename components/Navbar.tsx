@@ -29,17 +29,28 @@ export default function Navbar() {
       setActiveSection(current);
     };
 
+    let ticking = false;
+    const throttledUpdate = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          updateActive();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+
     updateActive();
     const t = window.setTimeout(updateActive, 0);
     const afterSplash = window.setTimeout(updateActive, 3100);
-    window.addEventListener('scroll', updateActive, { passive: true });
-    window.addEventListener('resize', updateActive, { passive: true });
+    window.addEventListener('scroll', throttledUpdate, { passive: true });
+    window.addEventListener('resize', throttledUpdate, { passive: true });
     window.addEventListener('load', updateActive);
     return () => {
       clearTimeout(t);
       clearTimeout(afterSplash);
-      window.removeEventListener('scroll', updateActive);
-      window.removeEventListener('resize', updateActive);
+      window.removeEventListener('scroll', throttledUpdate);
+      window.removeEventListener('resize', throttledUpdate);
       window.removeEventListener('load', updateActive);
     };
   }, []);
@@ -49,8 +60,8 @@ export default function Navbar() {
     const id = href.replace('#', '');
     const el = document.getElementById(id);
     if (el) {
-      if ((window as any).lenis) {
-        (window as any).lenis.scrollTo(el);
+      if (window.lenis) {
+        window.lenis.scrollTo(el);
       } else {
         el.scrollIntoView({ behavior: 'smooth' });
       }
@@ -77,6 +88,7 @@ export default function Navbar() {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="flex items-center"
+              aria-label="Atharv Ambekar - Home"
             >
               <Image
                 src="/logo.png"

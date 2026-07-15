@@ -182,24 +182,55 @@ function CategoryPanel({
  * which exactly aligns with the two equal md:grid-cols-2 columns.
  */
 function BranchConnector({ accent }: { accent: string }) {
-  const color = `${accent}45`;
   return (
     <div className="relative h-12 w-full pointer-events-none">
-      {/* Horizontal bar: left-col-center → right-col-center */}
-      <div
-        className="absolute top-0 border-t-2 border-dashed"
-        style={{ left: '25%', right: '25%', borderColor: color }}
-      />
-      {/* Left vertical drop from bar to left panel */}
-      <div
-        className="absolute top-0 h-full border-l-2 border-dashed"
-        style={{ left: '25%', borderColor: color }}
-      />
-      {/* Right vertical drop from bar to right panel */}
-      <div
-        className="absolute top-0 h-full border-l-2 border-dashed"
-        style={{ left: '75%', borderColor: color }}
-      />
+      <svg className="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        {/* Horizontal bar */}
+        <motion.line
+          x1="25%"
+          y1="0"
+          x2="75%"
+          y2="0"
+          stroke={accent}
+          strokeWidth="1.5"
+          strokeDasharray="4 4"
+          opacity="0.35"
+          initial={{ pathLength: 0 }}
+          whileInView={{ pathLength: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1.0, ease: 'easeOut' }}
+        />
+        {/* Left vertical drop */}
+        <motion.line
+          x1="25%"
+          y1="0"
+          x2="25%"
+          y2="100%"
+          stroke={accent}
+          strokeWidth="1.5"
+          strokeDasharray="4 4"
+          opacity="0.35"
+          initial={{ pathLength: 0 }}
+          whileInView={{ pathLength: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.5, ease: 'easeOut' }}
+        />
+        {/* Right vertical drop */}
+        <motion.line
+          x1="75%"
+          y1="0"
+          x2="75%"
+          y2="100%"
+          stroke={accent}
+          strokeWidth="1.5"
+          strokeDasharray="4 4"
+          opacity="0.35"
+          initial={{ pathLength: 0 }}
+          whileInView={{ pathLength: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.5, ease: 'easeOut' }}
+        />
+      </svg>
     </div>
   );
 }

@@ -67,3 +67,14 @@ export interface Inspirator {
   handle: string;
   url: string;
 }
+
+export interface LenisInstance {
+  scrollTo: (target: HTMLElement | string, options?: any) => void;
+}
+
+declare global {
+  interface Window {
+    lenis: any;
+  }
+}
+
