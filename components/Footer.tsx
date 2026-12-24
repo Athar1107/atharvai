@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { socialLinks, navLinks } from '@/data';
+import { socialLinks, navLinks, contactInfo } from '@/data';
 import { SocialIcon } from '@/components/ui';
 
 
@@ -45,8 +45,9 @@ export default function Footer() {
               <span className="gradient-text">Atharv Ambekar</span>
             </button>
             <p className="text-slate-400 text-sm leading-relaxed max-w-[260px]">
-              AI Engineer · Blogger. Building intelligent systems and sharing the journey.
+              AI / ML · Data Analytics · Technical Blogger. Building LLM &amp; ML systems, extracting insights from data, and sharing the journey.
             </p>
+            <p className="text-xs text-slate-500">{contactInfo.location}</p>
           </div>
 
           {/* Navigate — column 1 */}

@@ -28,12 +28,11 @@ export default function Home() {
         )}
       </AnimatePresence>
 
-      {/* Main Website Wrapper with continuous reveal scale animation */}
+      {/* Main Website Wrapper — pure opacity fade avoids re-rasterizing fixed/blur layers */}
       <motion.div
-        initial={{ opacity: 0, scale: 0.985 }}
-        animate={splashComplete ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.985 }}
-        transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-        className="origin-center"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: splashComplete ? 1 : 0 }}
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
       >
         <Navbar />
         <Hero />

@@ -3,9 +3,9 @@
 import { motion } from 'framer-motion';
 import { SectionHeader, GlassCard } from '@/components/ui';
 import { AnimatedCounter } from '@/components/ui/AnimatedCounter';
-import { stats, exploringItems } from '@/data';
+import { stats, exploringItems, education, certifications } from '@/data';
 import { blogPosts } from '@/data/blog';
-import { Rocket, PenTool, Trophy, Brain, Cpu, GitBranch, Zap, Compass } from 'lucide-react';
+import { Rocket, PenTool, Trophy, Brain, Cpu, GitBranch, Zap, Compass, GraduationCap, Award } from 'lucide-react';
 
 const statIconMap: Record<string, React.ReactNode> = {
   'Projects Built': <Rocket size={32} className="text-blue-400" />,
@@ -30,7 +30,7 @@ export default function About() {
         <SectionHeader
           eyebrow="About Me"
           title="Builder. Learner. Storyteller."
-          subtitle="I'm an AI enthusiast who loves turning complex ideas into impactful systems — and sharing the journey through writing and community."
+          subtitle="Final-year AI & Data Science undergraduate building LLM retrieval systems, data-driven ML pipelines, and explainable deep learning research."
         />
 
         {/* Stats Grid */}
@@ -50,24 +50,24 @@ export default function About() {
         </div>
 
         {/* About text + Currently Exploring */}
-        <div className="grid lg:grid-cols-2 gap-8 mb-20 items-center">
+        <div className="grid lg:grid-cols-2 gap-8 mb-8 items-stretch">
           {/* Bio */}
           <GlassCard className="p-8">
             <h3 className="font-heading font-bold text-xl text-white mb-4">Who I Am</h3>
             <div className="space-y-4 text-slate-400 leading-relaxed">
               <p>
-                I&apos;m Atharv Ambekar — an AI Developer and Secretary of my college&apos;s IEEE Student Branch. My passion lies in Computer Vision and Machine Learning, where I focus on building intelligent systems that solve complex, real-world problems.
+                I&apos;m Atharv Ambekar — a final-year B.Tech student in Computer Science &amp; Engineering (Honours in AI and Data Science) at Silver Oak University, graduating in 2027. I work across both <span className="text-slate-200 font-medium">AI/ML Engineering</span> and <span className="text-slate-200 font-medium">Data Analytics</span>.
               </p>
               <p>
-                Beyond writing code, I am a dedicated technical blogger and creative problem solver. I believe in simplifying complex AI concepts through content creation, bridging the gap between advanced research and practical application.
+                I build LLM-based retrieval systems in Python — including a hybrid BM25 and dense RAG pipeline with stage-isolated evaluation — alongside end-to-end supervised ML models, EDA, data visualisation, SQL analytics, and F1-based model evaluation.
               </p>
               <p>
-                As a technical leader, I actively manage cross-functional teams and drive innovation within student communities. Whether I&apos;m training deep learning models or coordinating impactful events, I strive to combine technical excellence with effective communication.
+                I presented my explainable deep learning research at <span className="text-slate-200 font-medium">COMPUTINCOM 2026</span> in Pune, serve as Secretary of the Silver Oak University IEEE Student Branch (225 members), and publish technical articles on Medium.
               </p>
             </div>
 
             <div className="mt-6 flex flex-wrap gap-2">
-              {['Python', 'Deep Learning', 'NLP', 'Computer Vision', 'Technical Leadership', 'Technical Writing'].map((tag) => (
+              {['Python', 'RAG & LLMs', 'Deep Learning', 'Data Analysis & EDA', 'SQL', 'Explainable AI'].map((tag) => (
                 <span
                   key={tag}
                   className="px-3 py-1 rounded-full text-xs font-medium bg-[#e95d2c]/10 text-[#e95d2c] neo-badge"
@@ -79,7 +79,7 @@ export default function About() {
           </GlassCard>
 
           {/* Currently Exploring */}
-          <GlassCard className="p-8">
+          <GlassCard className="p-8 justify-center">
             <h3 className="font-heading font-bold text-xl text-white mb-6 flex items-center gap-2">
               <Compass size={22} className="text-cyan-400" />
               Currently Exploring
@@ -101,8 +101,67 @@ export default function About() {
                 </motion.div>
               ))}
             </div>
+          </GlassCard>
+        </div>
 
+        {/* Education & Certifications */}
+        <div className="grid lg:grid-cols-2 gap-8 items-stretch">
+          <GlassCard className="p-8" delay={0.1}>
+            <h3 className="font-heading font-bold text-xl text-white mb-5 flex items-center gap-2">
+              <GraduationCap size={22} className="text-[#e95d2c]" />
+              Education
+            </h3>
+            <div className="space-y-4">
+              {education.map((edu) => (
+                <div
+                  key={edu.degree}
+                  className="p-4 rounded-xl bg-[#1a2730]/70 neo-raised"
+                >
+                  <h4 className="text-white font-semibold text-sm sm:text-base leading-snug">
+                    {edu.degree}
+                  </h4>
+                  <p className="text-[#e95d2c] text-sm font-medium mt-1">
+                    {edu.institution}
+                    {edu.location ? `, ${edu.location}` : ''}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2 mt-3">
+                    <span className="px-2.5 py-0.5 rounded-full text-xs text-slate-300 bg-[#1a2730] neo-badge">
+                      {edu.period}
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold text-[#b0cee2] bg-[#e95d2c]/10 neo-badge">
+                      {edu.score}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </GlassCard>
 
+          <GlassCard className="p-8" delay={0.18}>
+            <h3 className="font-heading font-bold text-xl text-white mb-5 flex items-center gap-2">
+              <Award size={22} className="text-cyan-400" />
+              Certifications
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {certifications.map((cert) => (
+                <div
+                  key={cert.title}
+                  className="p-3.5 rounded-xl bg-[#1a2730]/70 neo-raised flex flex-col justify-between"
+                >
+                  <p className="text-sm font-semibold text-white leading-snug">
+                    {cert.title}
+                  </p>
+                  <div className="flex items-center justify-between gap-2 mt-2">
+                    <span className="text-xs text-slate-400">{cert.issuer}</span>
+                    {cert.date && (
+                      <span className="text-[10px] font-medium text-[#b0cee2] bg-[#1a2730] neo-badge px-2 py-0.5 rounded-full">
+                        {cert.date}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
           </GlassCard>
         </div>
       </div>

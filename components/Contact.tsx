@@ -3,8 +3,9 @@
 import { useState, type ReactElement } from 'react';
 
 import { motion } from 'framer-motion';
+import { MapPin, Phone, FileDown } from 'lucide-react';
 import { SectionHeader, GlassCard, SocialIcon } from '@/components/ui';
-import { socialLinks } from '@/data';
+import { socialLinks, contactInfo } from '@/data';
 
 
 
@@ -105,9 +106,24 @@ export default function Contact() {
           {/* Social Links */}
           <GlassCard className="p-8">
             <h3 className="font-heading font-bold text-white text-xl mb-2">Get in Touch</h3>
-            <p className="text-slate-400 text-sm mb-8 leading-relaxed">
+            <p className="text-slate-400 text-sm mb-5 leading-relaxed">
               Feel free to reach out on any of these platforms. I typically respond within 24 hours.
             </p>
+
+            {/* Location & Phone */}
+            <div className="flex flex-wrap gap-2 mb-5">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs text-slate-300 bg-[#1a2730] neo-badge">
+                <MapPin size={13} className="text-[#e95d2c]" />
+                {contactInfo.location}
+              </span>
+              <a
+                href={contactInfo.phoneHref}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs text-slate-300 hover:text-white bg-[#1a2730] neo-badge transition-colors"
+              >
+                <Phone size={13} className="text-[#e95d2c]" />
+                {contactInfo.phone}
+              </a>
+            </div>
 
             <div className="space-y-3">
               {socialLinks.map((social, i) => (
@@ -143,6 +159,29 @@ export default function Contact() {
                   </svg>
                 </motion.a>
               ))}
+            </div>
+
+            {/* Dual Resume Downloads */}
+            <div className="mt-6 pt-5 border-t border-white/8">
+              <p className="text-[10px] font-bold text-slate-500 uppercase tracking-[0.15em] mb-3">
+                Resumes
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {contactInfo.resumes.map((resume) => (
+                  <a
+                    key={resume.filename}
+                    href={resume.href}
+                    download={resume.filename}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold
+                      btn-ghost whitespace-nowrap"
+                  >
+                    <FileDown size={14} className="text-[#e95d2c] shrink-0" />
+                    {resume.label}
+                  </a>
+                ))}
+              </div>
             </div>
           </GlassCard>
 

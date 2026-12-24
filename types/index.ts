@@ -2,12 +2,35 @@ export interface Project {
   id: string;
   title: string;
   description: string;
-  image: string;
+  image?: string;
   tags: string[];
   category: string;
   githubUrl?: string;
   liveUrl?: string;
   featured?: boolean;
+  highlights?: string[];
+}
+
+export interface ResearchItem {
+  id: string;
+  title: string;
+  venue: string;
+  summary: string;
+  tags: string[];
+}
+
+export interface EducationItem {
+  degree: string;
+  institution: string;
+  period: string;
+  score: string;
+  location?: string;
+}
+
+export interface CertificationItem {
+  title: string;
+  issuer: string;
+  date?: string;
 }
 
 export interface BlogPost {
@@ -35,7 +58,7 @@ export interface Experience {
 export interface TechItem {
   name: string;
   icon?: string;
-  category: 'ai' | 'web' | 'database' | 'tool';
+  category: 'ai' | 'data' | 'web' | 'database' | 'tool';
 }
 
 export interface Stat {

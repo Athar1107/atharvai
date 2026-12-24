@@ -2,10 +2,15 @@
 
 import { useEffect, useRef } from 'react';
 
-export function FilmGrain() {
+interface FilmGrainProps {
+  paused?: boolean;
+}
+
+export function FilmGrain({ paused = false }: FilmGrainProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
+    if (paused) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -27,11 +32,11 @@ export function FilmGrain() {
       if (oCtx) {
         const imgData = oCtx.createImageData(patternSize, patternSize);
         const data = imgData.data;
-        
+
         for (let i = 0; i < data.length; i += 4) {
           // Subtle film noise distribution
           if (Math.random() > 0.05) continue;
-          
+
           const val = Math.random() * 15; // Faint grayscale variation
           data[i] = val;     // R
           data[i + 1] = val; // G
@@ -52,50 +57,51 @@ export function FilmGrain() {
     resize();
 
     let frameCount = 0;
+    let lastDraw = 0;
+    const frameInterval = 83; // ~12fps keeps film grain cinematic without taxing the GPU
 
-    const render = () => {
-      const width = canvas.width;
-      const height = canvas.height;
-      
-      // Clear viewport canvas
-      ctx.clearRect(0, 0, width, height);
+    const render = (now: number) => {
+      if (now - lastDraw >= frameInterval) {
+        lastDraw = now;
+        const width = canvas.width;
+        const height = canvas.height;
 
-      // Select a random cached canvas frame to prevent static repetitions
-      const patternCanvas = cacheCanvases[frameCount % cacheCanvases.length];
-      if (patternCanvas) {
-        // Create repeating pattern dynamically
-        const pattern = ctx.createPattern(patternCanvas, 'repeat');
-        if (pattern) {
-          ctx.save();
-          ctx.fillStyle = pattern;
-          
-          // Apply random translation to break alignment grids between frames
-          const offsetX = Math.floor(Math.random() * patternSize);
-          const offsetY = Math.floor(Math.random() * patternSize);
-          ctx.translate(offsetX, offsetY);
-          
-          ctx.fillRect(-offsetX, -offsetY, width + offsetX, height + offsetY);
-          ctx.restore();
+        ctx.clearRect(0, 0, width, height);
+
+        const patternCanvas = cacheCanvases[frameCount % cacheCanvases.length];
+        if (patternCanvas) {
+          const pattern = ctx.createPattern(patternCanvas, 'repeat');
+          if (pattern) {
+            ctx.save();
+            ctx.fillStyle = pattern;
+
+            const offsetX = Math.floor(Math.random() * patternSize);
+            const offsetY = Math.floor(Math.random() * patternSize);
+            ctx.translate(offsetX, offsetY);
+
+            ctx.fillRect(-offsetX, -offsetY, width + offsetX, height + offsetY);
+            ctx.restore();
+          }
         }
+
+        frameCount++;
       }
 
-      frameCount++;
       animationFrameId = requestAnimationFrame(render);
     };
 
-    render();
+    animationFrameId = requestAnimationFrame(render);
 
     return () => {
       cancelAnimationFrame(animationFrameId);
       window.removeEventListener('resize', resize);
     };
-  }, []);
+  }, [paused]);
 
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 w-full h-full pointer-events-none z-[9999] opacity-35"
-      style={{ mixBlendMode: 'overlay' }}
+      className="absolute inset-0 w-full h-full pointer-events-none opacity-30"
     />
   );
 }

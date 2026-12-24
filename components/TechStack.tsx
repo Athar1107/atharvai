@@ -5,15 +5,28 @@ import { SectionHeader } from '@/components/ui';
 import {
   SiPython, SiTensorflow, SiPytorch, SiOpencv,
   SiHtml5, SiCss, SiJavascript, SiReact, SiNextdotjs,
-  SiTailwindcss, SiMysql, SiGit, SiScikitlearn,
-  SiNumpy, SiPandas, SiLangchain,
+  SiTailwindcss, SiMysql, SiGit, SiGithub, SiScikitlearn,
+  SiNumpy, SiPandas, SiLangchain, SiFastapi, SiStreamlit,
   SiFigma, SiCanva, SiAffinity, SiDavinciresolve,
 } from 'react-icons/si';
+import {
+  Database,
+  FileSpreadsheet,
+  BarChart3,
+  LineChart,
+  Sparkles,
+  Search,
+  BookOpen,
+  FileText,
+  FlaskConical,
+  Presentation,
+  type LucideIcon,
+} from 'lucide-react';
 import type { IconType } from 'react-icons';
 
 /* ─── Data ─────────────────────────────────────────────────── */
 
-type Skill = { name: string; icon: IconType; iconColor: string };
+type Skill = { name: string; icon: IconType | LucideIcon; iconColor: string };
 
 const categories: Array<{
   id: string;
@@ -24,25 +37,44 @@ const categories: Array<{
 }> = [
   {
     id: 'ai',
-    name: 'AI / ML',
+    name: 'AI / ML & GenAI',
     accent: '#e95d2c',
-    description: 'Core AI & machine-learning stack',
+    description: 'Deep learning, LLMs, hybrid RAG & serving',
     skills: [
-      { name: 'Python',       icon: SiPython,      iconColor: '#3776AB' },
-      { name: 'TensorFlow',   icon: SiTensorflow,  iconColor: '#FF6F00' },
-      { name: 'PyTorch',      icon: SiPytorch,     iconColor: '#EE4C2C' },
-      { name: 'OpenCV',       icon: SiOpencv,      iconColor: '#5C3EE8' },
-      { name: 'Scikit-learn', icon: SiScikitlearn, iconColor: '#F7931E' },
-      { name: 'NumPy',        icon: SiNumpy,       iconColor: '#4DABCF' },
-      { name: 'Pandas',       icon: SiPandas,      iconColor: '#7C4DFF' },
-      { name: 'LangChain',    icon: SiLangchain,   iconColor: '#b0cee2' },
+      { name: 'Python',             icon: SiPython,      iconColor: '#3776AB' },
+      { name: 'TensorFlow',         icon: SiTensorflow,  iconColor: '#FF6F00' },
+      { name: 'PyTorch',            icon: SiPytorch,     iconColor: '#EE4C2C' },
+      { name: 'OpenCV',             icon: SiOpencv,      iconColor: '#5C3EE8' },
+      { name: 'Scikit-learn',       icon: SiScikitlearn, iconColor: '#F7931E' },
+      { name: 'LangChain',          icon: SiLangchain,   iconColor: '#b0cee2' },
+      { name: 'RAG & LLMs',         icon: Sparkles,      iconColor: '#e95d2c' },
+      { name: 'FastAPI',            icon: SiFastapi,     iconColor: '#009688' },
+      { name: 'ChromaDB & BM25',    icon: Search,        iconColor: '#38BDF8' },
+      { name: 'Prompt Engineering', icon: FileText,      iconColor: '#FBBF24' },
+    ],
+  },
+  {
+    id: 'data',
+    name: 'Data & Analytics',
+    accent: '#b0cee2',
+    description: 'SQL, EDA, visualisation & model evaluation',
+    skills: [
+      { name: 'SQL',               icon: Database,        iconColor: '#4DABCF' },
+      { name: 'MySQL',             icon: SiMysql,         iconColor: '#4479A1' },
+      { name: 'Pandas',            icon: SiPandas,        iconColor: '#7C4DFF' },
+      { name: 'NumPy',             icon: SiNumpy,         iconColor: '#4DABCF' },
+      { name: 'Microsoft Excel',   icon: FileSpreadsheet, iconColor: '#217346' },
+      { name: 'Matplotlib',        icon: LineChart,       iconColor: '#60A5FA' },
+      { name: 'Data Cleaning & EDA', icon: BarChart3,     iconColor: '#34D399' },
+      { name: 'Model Evaluation',  icon: FlaskConical,    iconColor: '#F59E0B' },
+      { name: 'Streamlit',         icon: SiStreamlit,     iconColor: '#FF4B4B' },
     ],
   },
   {
     id: 'web',
-    name: 'Web Dev',
-    accent: '#b0cee2',
-    description: 'Frontend & full-stack development',
+    name: 'Web Dev & VCS',
+    accent: '#7ba4c2',
+    description: 'Frontend development & version control',
     skills: [
       { name: 'HTML',         icon: SiHtml5,       iconColor: '#E34F26' },
       { name: 'CSS',          icon: SiCss,         iconColor: '#1572B6' },
@@ -50,28 +82,24 @@ const categories: Array<{
       { name: 'React',        icon: SiReact,       iconColor: '#61DAFB' },
       { name: 'Next.js',      icon: SiNextdotjs,   iconColor: '#ffffff' },
       { name: 'Tailwind CSS', icon: SiTailwindcss, iconColor: '#06B6D4' },
-    ],
-  },
-  {
-    id: 'database',
-    name: 'Database & VCS',
-    accent: '#7ba4c2',
-    description: 'Data storage & version control',
-    skills: [
-      { name: 'MySQL', icon: SiMysql, iconColor: '#4479A1' },
-      { name: 'Git',   icon: SiGit,   iconColor: '#F05032' },
+      { name: 'Git',          icon: SiGit,         iconColor: '#F05032' },
+      { name: 'GitHub',       icon: SiGithub,      iconColor: '#e2e8f0' },
     ],
   },
   {
     id: 'creative',
-    name: 'Creative',
+    name: 'Research & Creative',
     accent: '#b0cee2',
-    description: 'Design & content creation tools',
+    description: 'Research communication & design toolkit',
     skills: [
-      { name: 'Figma',           icon: SiFigma,          iconColor: '#F24E1E' },
-      { name: 'Canva',           icon: SiCanva,          iconColor: '#00C4CC' },
-      { name: 'Affinity',        icon: SiAffinity,       iconColor: '#8B98C2' },
-      { name: 'DaVinci Resolve', icon: SiDavinciresolve, iconColor: '#b0cee2' },
+      { name: 'Literature Review',       icon: BookOpen,         iconColor: '#38BDF8' },
+      { name: 'Experiment Docs',         icon: FlaskConical,     iconColor: '#A78BFA' },
+      { name: 'Technical Writing',       icon: FileText,         iconColor: '#e95d2c' },
+      { name: 'Research Presentation',   icon: Presentation,     iconColor: '#34D399' },
+      { name: 'Figma',                   icon: SiFigma,          iconColor: '#F24E1E' },
+      { name: 'Canva',                   icon: SiCanva,          iconColor: '#00C4CC' },
+      { name: 'Affinity',                icon: SiAffinity,       iconColor: '#8B98C2' },
+      { name: 'DaVinci Resolve',         icon: SiDavinciresolve, iconColor: '#b0cee2' },
     ],
   },
 ];
@@ -99,7 +127,7 @@ function SkillChip({
       className="group relative flex items-center gap-2 px-3 py-2 rounded-xl
         bg-[#1a2730] neo-raised select-none cursor-default"
     >
-      <Icon style={{ color: skill.iconColor }} className="text-lg flex-shrink-0" />
+      <Icon style={{ color: skill.iconColor }} className="w-[18px] h-[18px] flex-shrink-0" />
       <span className="text-xs font-semibold text-slate-300 group-hover:text-white transition-colors whitespace-nowrap">
         {skill.name}
       </span>
@@ -267,7 +295,7 @@ export default function TechStack() {
         <SectionHeader
           eyebrow="Tech Stack"
           title="Tools I Work With"
-          subtitle="From AI frameworks to web technologies — here's my day-to-day toolkit."
+          subtitle="Across AI/ML, Generative AI, Data Analytics, web development, and technical research."
         />
 
         {/* ── Tree structure ── */}

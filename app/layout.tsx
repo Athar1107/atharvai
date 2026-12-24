@@ -18,28 +18,35 @@ const syne = Syne({
 });
 
 export const metadata: Metadata = {
-  title: 'Atharv Ambekar — AI Engineer & Blogger',
+  title: 'Atharv Ambekar — AI/ML Engineer & Data Analyst',
   description:
-    'Portfolio of Atharv Ambekar — an AI Engineer and technical blogger passionate about Deep Learning, Agentic AI, and building intelligent systems.',
+    'Portfolio of Atharv Ambekar — final-year B.Tech (CSE – Honours in AI & Data Science) student building hybrid RAG pipelines, supervised ML models, explainable deep learning research, and data analytics workflows.',
   keywords: [
     'AI Engineer',
+    'ML Engineer',
+    'Data Analyst',
     'Machine Learning',
     'Deep Learning',
-    'Portfolio',
-    'Blogger',
+    'RAG',
+    'LLM',
+    'Explainable AI',
+    'EDA',
+    'SQL',
     'Python',
     'TensorFlow',
     'PyTorch',
+    'Portfolio',
   ],
   authors: [{ name: 'Atharv Ambekar' }],
   openGraph: {
-    title: 'Atharv Ambekar — AI Engineer & Blogger',
-    description: 'I build, learn & share. Explore my work in AI, ML, and community tech.',
+    title: 'Atharv Ambekar — AI/ML Engineer & Data Analyst',
+    description:
+      'Explore my work in RAG/LLMs, Machine Learning, Data Analytics, Explainable AI research (COMPUTINCOM 2026), and technical writing.',
     type: 'website',
-    },
+  },
   twitter: {
     card: 'summary_large_image',
-    title: 'Atharv Ambekar — AI Engineer & Blogger',
+    title: 'Atharv Ambekar — AI/ML Engineer & Data Analyst',
   },
 };
 
@@ -52,8 +59,19 @@ export default function RootLayout({
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: 'Atharv Ambekar',
-    jobTitle: 'AI Engineer',
+    jobTitle: 'AI/ML Engineer & Data Analyst',
     url: 'https://atharvai.vercel.app/',
+    email: 'mailto:atharvambekar1105@gmail.com',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Ahmedabad',
+      addressRegion: 'Gujarat',
+      addressCountry: 'IN',
+    },
+    alumniOf: {
+      '@type': 'CollegeOrUniversity',
+      name: 'Silver Oak University',
+    },
     sameAs: [
       'https://github.com/Athar1107',
       'https://www.linkedin.com/in/atharv-ambekar-187160297/',
@@ -63,10 +81,15 @@ export default function RootLayout({
       'Artificial Intelligence',
       'Machine Learning',
       'Deep Learning',
+      'Retrieval-Augmented Generation',
+      'Large Language Models',
+      'Data Analytics',
+      'Exploratory Data Analysis',
+      'Explainable AI',
       'Computer Vision',
       'Natural Language Processing',
       'Python',
-      'Next.js'
+      'SQL'
     ]
   };
 

@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useEffect, useRef, useMemo } from 'react';
+import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { FilmGrain } from './ui/FilmGrain';
 
@@ -30,19 +30,34 @@ export default function SplashScreen({ onComplete, onZoomStart }: SplashScreenPr
   const [mounted, setMounted] = useState(false);
   const [showSplash, setShowSplash] = useState(false);
   const [scene, setScene] = useState(1);
+  const [exiting, setExiting] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  
-  // Ref to track scene to avoid stale closure in RAF loop
+
+  // Ref to track scene & exit state to avoid stale closure in RAF loop
   const sceneRef = useRef(1);
+  const exitingRef = useRef(false);
   useEffect(() => {
     sceneRef.current = scene;
   }, [scene]);
+  useEffect(() => {
+    exitingRef.current = exiting;
+  }, [exiting]);
 
   // Always play splash screen on load
   useEffect(() => {
     setMounted(true);
     setShowSplash(true);
   }, []);
+
+  // Keep callback refs fresh so timer effect never resets on parent re-render
+  const onCompleteRef = useRef(onComplete);
+  const onZoomStartRef = useRef(onZoomStart);
+  useEffect(() => {
+    onCompleteRef.current = onComplete;
+  }, [onComplete]);
+  useEffect(() => {
+    onZoomStartRef.current = onZoomStart;
+  }, [onZoomStart]);
 
   // Time scheduler for the scenes
   useEffect(() => {
@@ -54,8 +69,11 @@ export default function SplashScreen({ onComplete, onZoomStart }: SplashScreenPr
     const t4 = setTimeout(() => setScene(5), 8500);  // Scene 5: SVG Drawing begins
     const t5 = setTimeout(() => setScene(6), 10000); // Scene 6: Staggered Name reveal
     const t6 = setTimeout(() => {
-      if (onComplete) onComplete();
-    }, 12000); // Scene 7: Trigger unmount (exit transition starts)
+      exitingRef.current = true; // Stop canvas RAF immediately on exit tick
+      setExiting(true);          // Pause FilmGrain before GPU exit fade
+      onZoomStartRef.current?.();
+      onCompleteRef.current?.();
+    }, 12000);
 
     return () => {
       clearTimeout(t1);
@@ -65,7 +83,7 @@ export default function SplashScreen({ onComplete, onZoomStart }: SplashScreenPr
       clearTimeout(t5);
       clearTimeout(t6);
     };
-  }, [showSplash, onComplete]);
+  }, [showSplash]);
 
   // Canvas zero-gravity physics loop
   useEffect(() => {
@@ -184,6 +202,7 @@ export default function SplashScreen({ onComplete, onZoomStart }: SplashScreenPr
 
     // Animation physics calculations
     const updateAndRender = () => {
+      if (exitingRef.current) return;
       const curScene = sceneRef.current;
       const centerX = canvas.width / 2;
       const centerY = canvas.height / 2;
@@ -300,217 +319,213 @@ export default function SplashScreen({ onComplete, onZoomStart }: SplashScreenPr
     };
   }, [showSplash]);
 
+  // Memoized letter starting offsets (keeps animation stable across scene renders)
+  const name1Offsets = useMemo(
+    () => [
+      { x: -55, y: -160 },
+      { x: 25, y: 150 },
+      { x: -20, y: -140 },
+      { x: 40, y: 165 },
+      { x: -35, y: -155 },
+      { x: 50, y: 145 },
+    ],
+    []
+  );
+
+  const name2Offsets = useMemo(
+    () => [
+      { x: -60, y: 160 },
+      { x: 30, y: -150 },
+      { x: -25, y: 145 },
+      { x: 45, y: -165 },
+      { x: -40, y: 155 },
+      { x: 20, y: -140 },
+      { x: 55, y: 150 },
+    ],
+    []
+  );
+
   if (!mounted || !showSplash) return null;
 
   const name1 = 'ATHARV'.split('');
   const name2 = 'AMBEKAR'.split('');
-
-  // Scene 7 Zoom Animations
-  const zoomTransition = {
-    duration: 1.4,
-    ease: [0.22, 1, 0.36, 1] as const,
-  };
 
   return (
     <motion.div
       key="splash-viewport"
       initial={{ opacity: 1, scale: 1 }}
       animate={{ opacity: 1, scale: 1 }}
-      exit={{ 
-        scale: 20, 
+      exit={{
         opacity: 0,
-        transition: { duration: 1.5, ease: [0.22, 1, 0.36, 1] } 
+        scale: 1.04,
+        transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
       }}
+      style={{ willChange: 'opacity, transform' }}
       className="fixed inset-0 z-[9999] flex flex-col items-center justify-center overflow-hidden bg-[#1A2730]"
     >
-          {/* Subtle Volumetric Light Background */}
-          <div className="absolute inset-0 bg-volumetric pointer-events-none" />
+      {/* Subtle Volumetric Light Background */}
+      <div className="absolute inset-0 bg-volumetric pointer-events-none" />
 
-          {/* Film Grain Texture */}
-          <FilmGrain />
+      {/* Film Grain Texture (throttled & paused on exit for smooth fade) */}
+      <FilmGrain paused={exiting} />
 
-          {/* Canvas for drifting/orbiting fragments */}
-          <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none" />
+      {/* Canvas for drifting/orbiting fragments */}
+      <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none" />
 
-          {/* Central Logo Container (Draws itself in Scene 5) - Centered absolutely to align with canvas physics center */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center w-36 h-36">
-            {/* Soft Warm Backglow underneath logo (Scene 5+) */}
-            <AnimatePresence>
-              {scene >= 5 && (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 1.5, ease: 'easeOut' }}
-                  className="absolute w-44 h-44 rounded-full bg-[#E95D2C]/6 blur-[40px] pointer-events-none"
-                  style={{ mixBlendMode: 'screen' }}
-                />
-              )}
-            </AnimatePresence>
-
-            {/* SVG Outer Rings (Scene 4+) */}
-            <AnimatePresence>
-              {scene >= 4 && (
-                <motion.svg
-                  viewBox="0 0 100 100"
-                  className="absolute w-28 h-28 text-white z-0"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ 
-                    scale: 3.5, 
-                    opacity: 0, 
-                    transition: { duration: 1.3, ease: [0.22, 1, 0.36, 1] } 
-                  }}
-                  transition={{ duration: 0.8 }}
-                >
-                  {/* Outer thin ring */}
-                  <motion.circle
-                    cx="50"
-                    cy="50"
-                    r="44"
-                    fill="none"
-                    stroke="#B0CEE2"
-                    strokeWidth="1.2"
-                    initial={{ pathLength: 0 }}
-                    animate={scene >= 5 ? { pathLength: 1 } : { pathLength: 0 }}
-                    transition={{ duration: 1.4, ease: 'easeInOut' }}
-                  />
-                  {/* Faint inner layout guides to guide fragments */}
-                  <motion.circle
-                    cx="50"
-                    cy="50"
-                    r="36"
-                    fill="none"
-                    stroke="#E95D2C"
-                    strokeWidth="0.8"
-                    strokeDasharray="4, 4"
-                    initial={{ opacity: 0 }}
-                    animate={scene >= 4 ? { opacity: 0.35 } : {}}
-                    transition={{ duration: 1.0 }}
-                  />
-                </motion.svg>
-              )}
-            </AnimatePresence>
-
-            {/* Actual Logo Image: Vector 19.png with clipPath wipe & scale reveal (Scene 5+) */}
-            <AnimatePresence>
-              {scene >= 5 && (
-                <motion.div
-                  initial={{ clipPath: 'inset(100% 0% 0% 0%)', opacity: 0, scale: 0.82 }}
-                  animate={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, scale: 1 }}
-                  exit={{ 
-                    scale: 3.5, 
-                    opacity: 0, 
-                    transition: { duration: 1.3, ease: [0.22, 1, 0.36, 1] } 
-                  }}
-                  transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
-                  className="relative z-10 flex justify-center items-center w-20 h-20"
-                >
-                  <Image
-                    src="/Vector 19.png"
-                    alt="Logo"
-                    width={80}
-                    height={80}
-                    className="object-contain drop-shadow-[0_0_20px_rgba(233,93,44,0.45)]"
-                    priority
-                  />
-                </motion.div>
-              )}
-            </AnimatePresence>
-
-            {/* Faint luxury highlight rings in Scene 4+ */}
-            {scene >= 4 && (
-              <>
-                <div className="absolute w-28 h-28 rounded-full border border-[#B0CEE2]/15 animate-ping duration-1000 opacity-20 pointer-events-none" />
-                <div className="absolute w-32 h-32 rounded-full border border-[#E95D2C]/10 opacity-30 pointer-events-none" />
-              </>
-            )}
-          </div>
-
-          {/* Typography - Letters assemble dynamically in Scene 6 - Positioned absolutely below the center logo */}
+      {/* Central Logo Container (Draws itself in Scene 5) */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center w-36 h-36">
+        {/* Soft Warm Backglow underneath logo (Scene 5+) */}
+        {scene >= 5 && (
           <motion.div
-            exit={{ 
-              y: 40, 
-              opacity: 0, 
-              transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } 
-            }}
-            className="absolute top-[calc(50%+100px)] left-1/2 -translate-x-1/2 flex flex-col items-center select-none z-20"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.2, ease: 'easeOut' }}
+            className="absolute w-44 h-44 rounded-full bg-[#E95D2C]/8 blur-[32px] pointer-events-none"
+          />
+        )}
+
+        {/* SVG Outer Rings (Scene 4+) */}
+        {scene >= 4 && (
+          <motion.svg
+            viewBox="0 0 100 100"
+            className="absolute w-28 h-28 text-white z-0"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8 }}
           >
-            {/* First Name */}
-            <div className="flex gap-2.5 overflow-hidden h-12 mb-1.5">
-              {name1.map((letter, i) => (
-                <motion.span
-                  key={`name1-${i}`}
-                  initial={{ 
-                    opacity: 0, 
-                    y: Math.random() > 0.5 ? -180 : 180, 
-                    x: (Math.random() - 0.5) * 160 
-                  }}
-                  animate={scene >= 6 ? { opacity: 1, y: 0, x: 0 } : {}}
-                  transition={{
-                    type: 'spring',
-                    stiffness: 60,
-                    damping: 14,
-                    mass: 1.1,
-                    delay: i * 0.06 + 0.1,
-                  }}
-                  className="font-heading font-extrabold text-3xl sm:text-4xl text-white tracking-wider"
-                  style={{ textShadow: '0 2px 10px rgba(0,0,0,0.5)' }}
-                >
-                  {letter}
-                </motion.span>
-              ))}
-            </div>
+            {/* Outer thin ring */}
+            <motion.circle
+              cx="50"
+              cy="50"
+              r="44"
+              fill="none"
+              stroke="#B0CEE2"
+              strokeWidth="1.2"
+              initial={{ pathLength: 0 }}
+              animate={scene >= 5 ? { pathLength: 1 } : { pathLength: 0 }}
+              transition={{ duration: 1.4, ease: 'easeInOut' }}
+            />
+            {/* Faint inner layout guides */}
+            <motion.circle
+              cx="50"
+              cy="50"
+              r="36"
+              fill="none"
+              stroke="#E95D2C"
+              strokeWidth="0.8"
+              strokeDasharray="4, 4"
+              initial={{ opacity: 0 }}
+              animate={scene >= 4 ? { opacity: 0.35 } : {}}
+              transition={{ duration: 1.0 }}
+            />
+          </motion.svg>
+        )}
 
-            {/* Last Name */}
-            <div className="flex gap-2.5 overflow-hidden h-12 mb-8">
-              {name2.map((letter, i) => (
-                <motion.span
-                  key={`name2-${i}`}
-                  initial={{ 
-                    opacity: 0, 
-                    y: Math.random() > 0.5 ? -180 : 180, 
-                    x: (Math.random() - 0.5) * 160 
-                  }}
-                  animate={scene >= 6 ? { opacity: 1, y: 0, x: 0 } : {}}
-                  transition={{
-                    type: 'spring',
-                    stiffness: 60,
-                    damping: 14,
-                    mass: 1.1,
-                    delay: (i + 6) * 0.06 + 0.1,
-                  }}
-                  className="font-heading font-extrabold text-3xl sm:text-4xl text-[#B0CEE2] tracking-wider"
-                  style={{ textShadow: '0 2px 10px rgba(0,0,0,0.5)' }}
-                >
-                  {letter}
-                </motion.span>
-              ))}
-            </div>
-
-            {/* Subtitles Fading in Underneath */}
-            <div className="h-6 overflow-hidden flex flex-wrap justify-center items-center gap-2 sm:gap-3">
-              {[
-                'AI Engineer',
-                '•',
-                'Machine Learning',
-                '•',
-                'Full Stack Developer',
-              ].map((text, i) => (
-                <motion.span
-                  key={`sub-${i}`}
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={scene >= 6 ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 1.0, delay: 1.4 + i * 0.15, ease: 'easeOut' }}
-                  className={`text-slate-400 font-mono text-[9px] sm:text-[11px] tracking-widest uppercase ${
-                    text === '•' ? 'text-[#E95D2C]' : ''
-                  }`}
-                >
-                  {text}
-                </motion.span>
-              ))}
-            </div>
+        {/* Actual Logo Image: Vector 19.png */}
+        {scene >= 5 && (
+          <motion.div
+            initial={{ clipPath: 'inset(100% 0% 0% 0%)', opacity: 0, scale: 0.82 }}
+            animate={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, scale: 1 }}
+            transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 flex justify-center items-center w-20 h-20"
+          >
+            <Image
+              src="/Vector 19.png"
+              alt="Logo"
+              width={80}
+              height={80}
+              className="object-contain drop-shadow-[0_0_20px_rgba(233,93,44,0.45)]"
+              priority
+            />
           </motion.div>
-        </motion.div>
+        )}
+
+        {/* Faint luxury highlight rings in Scene 4+ */}
+        {scene >= 4 && (
+          <>
+            <div className="absolute w-28 h-28 rounded-full border border-[#B0CEE2]/15 opacity-25 pointer-events-none" />
+            <div className="absolute w-32 h-32 rounded-full border border-[#E95D2C]/10 opacity-30 pointer-events-none" />
+          </>
+        )}
+      </div>
+
+      {/* Typography - Letters assemble dynamically in Scene 6 */}
+      <div className="absolute top-[calc(50%+100px)] left-1/2 -translate-x-1/2 flex flex-col items-center select-none z-20">
+        {/* First Name */}
+        <div className="flex gap-2.5 overflow-hidden h-12 mb-1.5">
+          {name1.map((letter, i) => (
+            <motion.span
+              key={`name1-${i}`}
+              initial={{
+                opacity: 0,
+                y: name1Offsets[i].y,
+                x: name1Offsets[i].x,
+              }}
+              animate={scene >= 6 ? { opacity: 1, y: 0, x: 0 } : {}}
+              transition={{
+                type: 'spring',
+                stiffness: 60,
+                damping: 14,
+                mass: 1.1,
+                delay: i * 0.06 + 0.1,
+              }}
+              className="font-heading font-extrabold text-3xl sm:text-4xl text-white tracking-wider"
+              style={{ textShadow: '0 2px 10px rgba(0,0,0,0.5)' }}
+            >
+              {letter}
+            </motion.span>
+          ))}
+        </div>
+
+        {/* Last Name */}
+        <div className="flex gap-2.5 overflow-hidden h-12 mb-8">
+          {name2.map((letter, i) => (
+            <motion.span
+              key={`name2-${i}`}
+              initial={{
+                opacity: 0,
+                y: name2Offsets[i].y,
+                x: name2Offsets[i].x,
+              }}
+              animate={scene >= 6 ? { opacity: 1, y: 0, x: 0 } : {}}
+              transition={{
+                type: 'spring',
+                stiffness: 60,
+                damping: 14,
+                mass: 1.1,
+                delay: (i + 6) * 0.06 + 0.1,
+              }}
+              className="font-heading font-extrabold text-3xl sm:text-4xl text-[#B0CEE2] tracking-wider"
+              style={{ textShadow: '0 2px 10px rgba(0,0,0,0.5)' }}
+            >
+              {letter}
+            </motion.span>
+          ))}
+        </div>
+
+        {/* Subtitles Fading in Underneath */}
+        <div className="h-6 overflow-hidden flex flex-wrap justify-center items-center gap-2 sm:gap-3">
+          {[
+            'AI / ML',
+            '•',
+            'Data Analytics',
+            '•',
+            'Research',
+          ].map((text, i) => (
+            <motion.span
+              key={`sub-${i}`}
+              initial={{ opacity: 0, y: 15 }}
+              animate={scene >= 6 ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.9, delay: 1.1 + i * 0.1, ease: 'easeOut' }}
+              className={`text-slate-400 font-mono text-[9px] sm:text-[11px] tracking-widest uppercase ${
+                text === '•' ? 'text-[#E95D2C]' : ''
+              }`}
+            >
+              {text}
+            </motion.span>
+          ))}
+        </div>
+      </div>
+    </motion.div>
   );
 }
